@@ -1,0 +1,166 @@
+"""Verify the edition and optionally compare its complete input tree against Knowledge Lab."""
+import argparse
+from collections import Counter, defaultdict
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+LINK = re.compile(r'\[[^\]\n]*\]\(([^)\s]+)\)')
+ANCHOR = re.compile(r'<a id="([^"]+)"')
+CARD_ID = re.compile(r'^Z-(\d+) · ', re.MULTILINE)
+RANGE = re.compile(r'L(\d+)(?:-L(\d+))?$')
+
+
+def require(condition, problem):
+    if not condition:
+        raise ValueError(problem)
+
+
+def git(source, *args):
+    return subprocess.check_output(['git', '-C', str(source), *args])
+
+
+def split_tree(source, revision):
+    entries = git(source, 'ls-tree', '-rz', revision, '--', 'source/')
+    paths = {}
+    for line in entries.split(b'\0'):
+        if line:
+            head, path = line.split(b'\t', 1)
+            mode, kind, oid = head.decode().split()
+            require(kind == 'blob', f'Inspect non-blob entry: {path!r}')
+            paths[path.decode()] = (mode, oid)
+    return paths
+
+
+def read_catalog():
+    records = {}
+    for catalog in sorted((ROOT / 'catalog/entries').glob('*.jsonl')):
+        for line in catalog.read_text().splitlines():
+            row = json.loads(line)
+            path = row['path']
+            require(path.startswith('source/') and path not in records, f'Duplicate or out-of-scope source: {path}')
+            expect_id = 's-' + hashlib.sha256(path.encode()).hexdigest()[:14]
+            require(row['id'] == expect_id and row['note'].strip(), path)
+            require(row['page'] == f'wiki/sources/{catalog.stem}.md', path)
+            records[path] = row
+    return records
+
+
+def check_documents(meta, records):
+    documents = {p.resolve(): p.read_text() for p in ROOT.rglob('*.md') if '.git' not in p.parts}
+    ids = {}
+    for page in sorted((ROOT / 'wiki/concepts').glob('*.md')):
+        matches = CARD_ID.findall(documents[page])
+        require(len(matches) == 1 and matches[0] not in ids.values(), f'Card ID: {page}')
+        ids[page] = matches[0]
+    targets = defaultdict(set)
+    citations = defaultdict(set)
+    hits = defaultdict(set)
+    prefix = '/'+meta['origin']+'/blob/'+meta['revision']+'/'
+    anchor_sets = {page: set(ANCHOR.findall(doc)) for page, doc in documents.items()}
+    for page, doc in documents.items():
+        for raw in LINK.findall(doc):
+            uri = urlsplit(raw)
+            if uri.scheme:
+                if uri.netloc == 'github.com' and uri.path.startswith('/'+meta['origin']+'/blob/'):
+                    require(uri.path.startswith(prefix), f'Unexpected source revision: {raw}')
+                    path = unquote(uri.path[len(prefix):])
+                    require(path in records, path)
+                    if uri.fragment:
+                        match = RANGE.fullmatch(uri.fragment)
+                        require(match is not None, raw)
+                        start, end = int(match[1]), int(match[2] or match[1])
+                        require(1 <= start <= end <= records[path].get('lines', 0), raw)
+                    if page in ids:
+                        citations[path].add(ids[page])
+                        require(uri.fragment or records[path]['read'] in ('raster', 'video', 'vector', 'font'), raw)
+                continue
+            target = (page.parent / unquote(uri.path)).resolve()
+            require(target.is_relative_to(ROOT) and target.is_file(), f'{page.name}: {raw}')
+            if uri.fragment:
+                require(uri.fragment in anchor_sets.get(target, ()), f'{page.name}: {raw}')
+                hits[page].add((target, uri.fragment))
+            targets[page].add(target)
+    for key, row in records.items():
+        page = ROOT / row['page']
+        require(documents[page].count(f'id="{row["id"]}"') == 1, key)
+        require(set(row['cards']) == citations[key], 'Source/card mismatch: '+key)
+        ledger_line = next(s for s in documents[page].splitlines() if f'id="{row["id"]}"' in s)
+        mapped = set(row['cards'])
+        if row.get('companion'):
+            mapped.add(row['companion'])
+        listed = {(page.parent / unquote(urlsplit(x).path)).resolve() for x in LINK.findall(ledger_line) if not urlsplit(x).scheme}
+        require({ids[p] for p in listed if p in ids} == mapped, 'Source row backlinks: '+key)
+        for note, number in ids.items():
+            if number in mapped:
+                require((page, row['id']) in hits[note], 'Missing return to source row: '+key)
+    index = ROOT / 'wiki/index.md'
+    for page, number in ids.items():
+        require(page in targets[index], f'Unindexed card: {page}')
+        require(any(number in members for members in citations.values()), f'No evidence: {page}')
+        section = documents[page].split('## 이어 읽기\n',1)[1].split('\n## ',1)[0]
+        peers = [(page.parent / link).resolve() for link in LINK.findall(section)]
+        require(peers and all(p in ids and p != page for p in peers), f'Card connections: {page}')
+        for peer in peers:
+            back = documents[peer].split('## 이 카드를 인용한 글\n',1)[1].split('\n## ',1)[0]
+            require(page in {(peer.parent / x).resolve() for x in LINK.findall(back)}, f'Missing backlink: {peer} -> {page}')
+    for folder in ('syntheses','queries','comparisons'):
+        for route in (ROOT / 'wiki' / folder).glob('*.md'):
+            notes = targets[route] & ids.keys()
+            require(route in targets[index] and len(notes) >= 2, f'Incomplete reading route: {route}')
+            require(all(route in targets[n] for n in notes), f'Missing route backlink: {route}')
+    reached, todo = set(), [ROOT / 'README.md']
+    while todo:
+        page = todo.pop()
+        if page not in reached:
+            reached.add(page)
+            todo.extend(targets[page] - reached)
+    require(not documents.keys() - reached, 'Unreachable document: '+str(documents.keys() - reached))
+    return len(ids), len(documents)
+
+
+def check_snapshot(source, meta, records, changes):
+    tree = split_tree(source, meta['revision'])
+    require(tree.keys() == records.keys(), 'Source inventory differs from the Git tree')
+    actual_tree = git(source, 'rev-parse', meta['revision']+':source').decode().strip()
+    require(actual_tree == meta['tree'], 'Unexpected source tree object')
+    for path, (mode, oid) in tree.items():
+        row = records[path]
+        require((mode, oid) == (row['mode'], row['blob']), 'Blob or mode mismatch: '+path)
+        data = git(source, 'cat-file', 'blob', oid)
+        require(len(data) == row['bytes'], 'Byte count: '+path)
+        if 'lines' in row:
+            require(len(data.decode('utf-8-sig').splitlines()) == row['lines'], 'Line count: '+path)
+    if changes:
+        target = git(source, 'rev-parse', '--verify', '--end-of-options', changes+'^{commit}').decode().strip()
+        other = split_tree(source, target)
+        changed = [path for path in sorted(tree.keys() | other.keys()) if tree.get(path) != other.get(path)]
+        for path in changed:
+            cards = ', '.join('Z-'+n for n in records.get(path, {}).get('cards', []))
+            print(path, cards or '직접 인용 없음', sep='  ')
+        print('변경 경로', len(changed))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, help='Local Knowledge Lab checkout')
+    parser.add_argument('--changes', metavar='REV', help='List changed sources and affected cards')
+    args = parser.parse_args()
+    if args.changes and not args.source:
+        parser.error('--changes requires --source')
+    meta = json.loads((ROOT/'catalog/source.json').read_text())
+    records = read_catalog()
+    require(len(records) == meta['files'] and sum(r['bytes'] for r in records.values()) == meta['bytes'], 'Inventory totals')
+    cards, docs = check_documents(meta, records)
+    if args.source:
+        check_snapshot(args.source, meta, records, args.changes)
+    print(f'검증 통과 · 원자료 {len(records)}개 · 카드 {cards}장 · Markdown {docs}개')
+    print('판독 집계', dict(sorted(Counter(r['read'] for r in records.values()).items())))
+
+
+if __name__ == '__main__':
+    main()

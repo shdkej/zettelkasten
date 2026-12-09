@@ -1,0 +1,27 @@
+# 부하 시험의 숫자에는 어떤 일을 시켰는지 붙인다
+
+Z-408 · 기술과 운영
+
+동시 접속 실험 글은 에코 서버에서 연결을 유지하는 문제와 스트리밍 서버에서 실제 일을 하는 문제를 나누어 적었다. 스트리밍 시험은 글 속에서 아직 할 일로 남아 있다.
+
+접속자 수를 다른 서비스에 적용하기 전, 연결만 유지했는지 요청과 응답을 계속 주고받았는지 확인한다. 처리량과 지연도 각각 다른 질문에 답한다.
+
+## 이어 읽기
+
+- [검증 결과에는 실제로 도달한 끝점을 적는다](observed-endpoint.md) — 시도한 시나리오와 결과를 실제로 확인한 시나리오를 구분해야 다음 사람이 숫자를 쓸 수 있다.
+
+## 근거
+
+- [100k_concurrent_server.md · 14–23행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/100k_concurrent_server.md#L14-L23) · [출처 대장](../sources/personal-blog.md#s-25a8ef8c0aaf3c)
+- [100k_concurrent_server.md · 398–409행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/100k_concurrent_server.md#L398-L409) · [출처 대장](../sources/personal-blog.md#s-25a8ef8c0aaf3c)
+- [Monitoring.md · 151–164행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Deep%20Knowledge/Monitoring.md#L151-L164) · [출처 대장](../sources/personal-deep-knowledge.md#s-99b2f65d3bd92c)
+
+## 이 카드를 인용한 글
+
+- [기술과 운영 주제 색인](../index.md)
+
+## 같은 질문으로 찾아볼 문헌
+
+각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
+
+- [Network](../sources/personal-fundamental.md#s-7df86d2101f72d)
