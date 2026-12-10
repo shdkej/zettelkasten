@@ -23,3 +23,7 @@ Z-602 · 소통과 협업
 각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
 
 - [Troubleshooting](../sources/personal-health.md#s-309380f79ccf89)
+
+## 인용한 자료의 문헌 메모
+
+- [막힌 일을 넘겨줄 때 어떤 시도까지 설명할까](../literature/shdkej-content/Integration/Work.md)

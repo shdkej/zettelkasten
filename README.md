@@ -4,6 +4,7 @@
 
 ## 어디서 읽을까
 
+- [내 글과 이미지 126개를 한 편씩 읽는 문헌 메모](wiki/literature/shdkej-content/index.md)
 - [모아 둔 노트는 언제 한 편의 글이 될까?](wiki/syntheses/from-inbox-to-argument.md)
 - [티지오와 606에서 ‘쓰기 쉽다’는 말은 어떻게 다를까?](wiki/syntheses/design-for-change.md)
 - [여행의 한 장면이 다른 사람에게 읽힐 글이 되려면?](wiki/syntheses/from-street-to-story.md)

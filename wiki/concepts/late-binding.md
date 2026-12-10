@@ -28,3 +28,8 @@ Z-401 · 기술과 운영
 - [Software](../sources/personal-fundamental.md#s-8b5ce44b53f1d3)
 - [EKS_with_terraform](../sources/personal-blog.md#s-de3f120cf43ee7)
 - [My_space](../sources/personal-blog.md#s-bd8475d32ddfd1)
+
+## 인용한 자료의 문헌 메모
+
+- [맞는 렌치를 찾는 수고를 제품이 덜어 줄 수 있을까](../literature/shdkej-content/Deep%20Knowledge/Product.md)
+- [변경 범위를 줄이는 설계는 어디에서 막힐까](../literature/shdkej-content/Fundamental/Architecture.md)

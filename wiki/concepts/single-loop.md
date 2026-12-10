@@ -25,3 +25,7 @@ Z-409 · 기술과 운영
 
 - [2026-06-08-agent-led-growth-boundary](../sources/marketing-2026-06.md#s-c6c37fe24f49e8)
 - [AI](../sources/personal-deep-knowledge.md#s-9155e64d96aae1)
+
+## 인용한 자료의 문헌 메모
+
+- [변경 범위를 줄이는 설계는 어디에서 막힐까](../literature/shdkej-content/Fundamental/Architecture.md)

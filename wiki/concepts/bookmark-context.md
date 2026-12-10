@@ -25,3 +25,8 @@ Z-105 · 메모와 지식
 
 - [Curiosity](../sources/personal-health.md#s-817ca58c17d8f3)
 - [Reading](../sources/personal-idea.md#s-55725b3803c6c4)
+
+## 인용한 자료의 문헌 메모
+
+- [있는지도 잊은 노트를 다시 만나는 방법](../literature/shdkej-content/blog/Note_Management.md)
+- [읽고 난 북마크를 언제 다시 열게 될까](../literature/shdkej-content/Idea/Article.md)

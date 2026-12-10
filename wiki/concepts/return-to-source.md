@@ -38,3 +38,7 @@ Z-103 · 메모와 지식
 - [2026-06-19-agent-readiness-discovery](../sources/marketing-2026-06.md#s-b0f4a8da60b00c)
 - [2026-07-20-ai-search-citation-evidence](../sources/marketing-2026-07.md#s-5a0ade5d561682)
 - [Logical_Thinking](../sources/personal-communication.md#s-784132449e69b1)
+
+## 인용한 자료의 문헌 메모
+
+- [처음 온 사람이 문서만으로 일을 이어 가려면](../literature/shdkej-content/Communication/Document.md)

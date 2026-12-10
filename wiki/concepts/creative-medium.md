@@ -26,3 +26,9 @@ Z-303 · 물건과 표현
 각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
 
 - [Creator](../sources/personal-deep-knowledge.md#s-b80efa1eb33233)
+
+## 인용한 자료의 문헌 메모
+
+- [사진기 이후의 회화에서 AI 이후의 개발을 묻다](../literature/shdkej-content/blog/picasso.md)
+- [유닉스와 입체파에서 찾는 기술 변화의 앞뒤](../literature/shdkej-content/Idea/History.md)
+- [피카소의 ‘우는 여인’에서 얼굴이 갈라지는 방향](../literature/shdkej-content/img/picasso_paint.png.md)

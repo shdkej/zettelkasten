@@ -19,3 +19,8 @@ Z-407 · 기술과 운영
 
 - [종합 글은 카드 사이에서 생긴 질문에 답한다](argument-map.md)
 - [다음 페이지를 읽었다는 증거는 그 안의 항목에 있다](page-identity.md)
+
+## 인용한 자료의 문헌 메모
+
+- [프로그램이 실행되고 질서 있게 끝나기까지](../literature/shdkej-content/Fundamental/Computer_Science.md)
+- [쌓인 기록을 다시 찾을 수 있는 구조](../literature/shdkej-content/Fundamental/Data.md)

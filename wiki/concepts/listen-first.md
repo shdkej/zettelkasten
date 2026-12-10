@@ -27,3 +27,8 @@ Z-205 · 생활과 관찰
 - [2026-06-20-first-session-intent-hint](../sources/marketing-2026-06.md#s-004c187ee1cf8f)
 - [2026-07-02-single-intent-steering-before-examples](../sources/marketing-2026-07.md#s-38748150a5e7fd)
 - [Love](../sources/personal-human.md#s-070c0debea0b57)
+
+## 인용한 자료의 문헌 메모
+
+- [동의하지 않는 이야기를 어떻게 꺼낼까](../literature/shdkej-content/Communication/Talk.md)
+- [자료를 정리할 때 누구의 관점이 보이는가](../literature/shdkej-content/Integration/Exploration.md)

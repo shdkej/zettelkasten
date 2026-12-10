@@ -25,3 +25,8 @@ Z-408 · 기술과 운영
 각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
 
 - [Network](../sources/personal-fundamental.md#s-7df86d2101f72d)
+
+## 인용한 자료의 문헌 메모
+
+- [10만 명이 접속했다는 말로는 알 수 없는 것](../literature/shdkej-content/blog/100k_concurrent_server.md)
+- [느린 응답을 발견하고 중요한 알림을 남기는 법](../literature/shdkej-content/Deep%20Knowledge/Monitoring.md)

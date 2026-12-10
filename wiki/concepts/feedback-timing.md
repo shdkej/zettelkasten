@@ -25,3 +25,7 @@ Z-603 · 소통과 협업
 
 - [2026-06-05-behavior-triggered-onboarding-nudges](../sources/marketing-2026-06.md#s-e2a2b23c844e86)
 - [2026-06-11-onboarding-feedback-loop](../sources/marketing-2026-06.md#s-fb322c1a4bdf3a)
+
+## 인용한 자료의 문헌 메모
+
+- [피드백을 얼마나 빨리 주어야 할까](../literature/shdkej-content/Communication/Feedback.md)

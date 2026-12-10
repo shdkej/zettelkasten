@@ -28,3 +28,8 @@ Z-104 · 메모와 지식
 - [2026-06-14-agentic-plg-outcome-docs](../sources/marketing-2026-06.md#s-a62617d1962446)
 - [2026-06-22-launch-tier-contextual-announcement](../sources/marketing-2026-06.md#s-4e8efbc42822c7)
 - [Information](../sources/personal-idea.md#s-3bfa1ea999efe1)
+
+## 인용한 자료의 문헌 메모
+
+- [처음 온 사람이 문서만으로 일을 이어 가려면](../literature/shdkej-content/Communication/Document.md)
+- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../literature/shdkej-content/Idea/Journal.md)

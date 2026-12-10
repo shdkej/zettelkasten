@@ -28,3 +28,8 @@ Z-202 · 생활과 관찰
 
 - [Balance](../sources/personal-human.md#s-1853ae421aa547)
 - [Principle](../sources/personal-human.md#s-dd935e9fdb23b0)
+
+## 인용한 자료의 문헌 메모
+
+- [노트북 크기를 화면에 보이는 코드 줄 수로 비교하기](../literature/shdkej-content/blog/Decision_Monitor_Size.md)
+- [후보 셋이 남아도 결정을 못 하면 무엇을 더 비교할까](../literature/shdkej-content/Health/Decision.md)

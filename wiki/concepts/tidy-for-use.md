@@ -24,3 +24,7 @@ Z-208 · 생활과 관찰
 각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
 
 - [Collection](../sources/personal-integration.md#s-757bfe31bad2f2)
+
+## 인용한 자료의 문헌 메모
+
+- [정리한 다음, 무엇을 다시 찾을 수 있을까](../literature/shdkej-content/Health/Cleaning.md)

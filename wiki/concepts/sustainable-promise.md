@@ -30,3 +30,7 @@ Z-508 · 제품과 고객
 - [2026-06-12-youtube-better-goal-than-sales](../sources/marketing-2026-06.md#s-c20f133f74557c)
 - [2026-06-18-youtube-satur-repeat-purchase-brand](../sources/marketing-2026-06.md#s-80966225898963)
 - [2026-07-17-smallest-audience-retention-loop](../sources/marketing-2026-07.md#s-c13dff8fb36a4f)
+
+## 인용한 자료의 문헌 메모
+
+- [돈을 내는 사람과 다시 찾을 이유를 따로 묻기](../literature/shdkej-content/Deep%20Knowledge/Business.md)

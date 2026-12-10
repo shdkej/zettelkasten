@@ -23,3 +23,7 @@ Z-203 · 생활과 관찰
 각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
 
 - [Physical](../sources/personal-health.md#s-98d15e69d5619a)
+
+## 인용한 자료의 문헌 메모
+
+- [컴퓨터를 켠 직후와 주간 회고에는 서로 다른 일을 두기](../literature/shdkej-content/Health/Routine.md)

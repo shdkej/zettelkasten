@@ -24,3 +24,7 @@ Z-405 · 기술과 운영
 각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
 
 - [Tool](../sources/personal-integration.md#s-6a28d8b016954d)
+
+## 인용한 자료의 문헌 메모
+
+- [전자책을 샀는데 서점이 사라지면 무엇이 남을까](../literature/shdkej-content/blog/Digital_Content.md)

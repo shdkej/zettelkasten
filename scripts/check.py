@@ -13,6 +13,8 @@ LINK = re.compile(r'\[[^\]\n]*\]\(([^)\s]+)\)')
 ANCHOR = re.compile(r'<a id="([^"]+)"')
 CARD_ID = re.compile(r'^Z-(\d+) · ', re.MULTILINE)
 RANGE = re.compile(r'L(\d+)(?:-L(\d+))?$')
+PERSONAL = 'source/shdkej-content/'
+MEMOS = ROOT / 'wiki/literature/shdkej-content'
 
 
 def require(condition, problem):
@@ -48,6 +50,53 @@ def read_catalog():
             require(row['page'] == f'wiki/sources/{catalog.stem}.md', path)
             records[path] = row
     return records
+
+
+def check_literature(meta, records, documents, ids, targets, hits):
+    index = MEMOS / 'index.md'
+    expected = set()
+    by_blob = defaultdict(list)
+    cards = {number: page for page, number in ids.items()}
+    for path, row in records.items():
+        if not path.startswith(PERSONAL):
+            continue
+        require(row.get('memo'), 'Missing literature memo: '+path)
+        memo = (ROOT / row['memo']).resolve()
+        require(memo.is_relative_to(MEMOS) and memo in documents and memo != index, path)
+        require(memo not in expected, 'Repeated literature memo: '+path)
+        expected.add(memo)
+        by_blob[row['blob']].append(memo)
+        doc = documents[memo]
+        heading = doc.split('---\n', 2)
+        require(len(heading) == 3 and heading[0] == '', 'Missing front matter: '+path)
+        fields = dict(line.split(': ', 1) for line in heading[1].splitlines())
+        require(fields.get('type') == 'literature' and fields.get('source_id') == row['id']
+                and fields.get('source_blob') == row['blob'], 'Memo source identity: '+path)
+        ledger = ROOT / row['page']
+        require(memo in targets[index] and index in targets[memo], 'Memo index links: '+path)
+        require((ledger, row['id']) in hits[memo], 'Missing memo to ledger link: '+path)
+        line = next(s for s in documents[ledger].splitlines() if f'id="{row["id"]}"' in s)
+        require(any((ledger.parent / unquote(urlsplit(url).path)).resolve() == memo
+                    for url in LINK.findall(line) if not urlsplit(url).scheme), 'Missing ledger to memo link: '+path)
+        own_source = f'/{meta["origin"]}/blob/{meta["revision"]}/{path}'
+        citations = [u.fragment for url in LINK.findall(doc) if (u := urlsplit(url)).netloc == 'github.com'
+                     and unquote(u.path) == own_source]
+        require('' in citations, 'Missing original file link: '+path)
+        if row['read'] == 'text':
+            require(any(RANGE.fullmatch(ref) for ref in citations), 'Memo lacks a cited passage: '+path)
+        for number in row['cards']:
+            card = cards[number]
+            require(card in targets[memo] and memo in targets[card], 'Memo/card links: '+path)
+    require(expected == set(MEMOS.rglob('*.md')) - {index}, 'Unexpected or missing literature file')
+    for siblings in by_blob.values():
+        for memo in siblings:
+            require(set(siblings) - {memo} <= targets[memo], f'Missing duplicate file link: {memo}')
+    for memo in expected:
+        is_image = memo.parent == MEMOS / 'img'
+        for peer in targets[memo] & expected:
+            if is_image != (peer.parent == MEMOS / 'img'):
+                require(memo in targets[peer], f'Missing image/text backlink: {memo} -> {peer}')
+    return len(expected)
 
 
 def check_documents(meta, records):
@@ -120,7 +169,8 @@ def check_documents(meta, records):
             reached.add(page)
             todo.extend(targets[page] - reached)
     require(not documents.keys() - reached, 'Unreachable document: '+str(documents.keys() - reached))
-    return len(ids), len(documents)
+    literature = check_literature(meta, records, documents, ids, targets, hits)
+    return len(ids), len(documents), literature
 
 
 def check_snapshot(source, meta, records, changes):
@@ -155,10 +205,10 @@ def main():
     meta = json.loads((ROOT/'catalog/source.json').read_text())
     records = read_catalog()
     require(len(records) == meta['files'] and sum(r['bytes'] for r in records.values()) == meta['bytes'], 'Inventory totals')
-    cards, docs = check_documents(meta, records)
+    cards, docs, literature = check_documents(meta, records)
     if args.source:
         check_snapshot(args.source, meta, records, args.changes)
-    print(f'검증 통과 · 원자료 {len(records)}개 · 카드 {cards}장 · Markdown {docs}개')
+    print(f'검증 통과 · 원자료 {len(records)}개 · 카드 {cards}장 · shdkej-content 문헌 메모 {literature}개 · Markdown {docs}개')
     print('판독 집계', dict(sorted(Counter(r['read'] for r in records.values()).items())))
 
 

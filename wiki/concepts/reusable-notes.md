@@ -24,3 +24,9 @@ Z-101 · 메모와 지식
 - [코드 리뷰에는 읽을 순서가 필요하다](review-order.md)
 - [모아 둔 노트는 언제 한 편의 글이 될까?](../syntheses/from-inbox-to-argument.md)
 - [큰 문서 하나에 계속 보태면 안 될까?](../queries/why-another-wiki.md)
+
+## 인용한 자료의 문헌 메모
+
+- [있는지도 잊은 노트를 다시 만나는 방법](../literature/shdkej-content/blog/Note_Management.md)
+- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../literature/shdkej-content/Idea/Journal.md)
+- [카드 여러 묶음을 따로 꺼낼 수 있는 서랍장](../literature/shdkej-content/img/zettel.png.md)

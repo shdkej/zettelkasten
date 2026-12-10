@@ -24,3 +24,7 @@ Z-604 · 소통과 협업
 각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
 
 - [Foreign_language](../sources/personal-communication.md#s-bbe20d8ef2c3c0)
+
+## 인용한 자료의 문헌 메모
+
+- [전공서, 코드, 청소년용 고전은 누구에게 잘 읽힐까](../literature/shdkej-content/Human/Readability.md)

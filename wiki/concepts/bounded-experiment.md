@@ -28,3 +28,7 @@ Infinity의 자동 실험 연구는 바꿀 수 있는 범위, 평가할 기준, 
 각 자료의 독서 메모로 이어진다. 추가 사례나 다른 조건을 찾을 때 사용할 수 있다.
 
 - [Math](../sources/personal-fundamental.md#s-274c38d3a8bb79)
+
+## 인용한 자료의 문헌 메모
+
+- [피드백을 얼마나 빨리 주어야 할까](../literature/shdkej-content/Communication/Feedback.md)

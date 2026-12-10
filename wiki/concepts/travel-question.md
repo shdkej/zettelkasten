@@ -26,3 +26,7 @@ Z-206 · 생활과 관찰
 
 - [Food](../sources/personal-health.md#s-e3e80199fd2f71)
 - [Think](../sources/personal-idea.md#s-7fbea658e9dc4f)
+
+## 인용한 자료의 문헌 메모
+
+- [여행지에서 눈에 들어온 불편을 질문으로 바꾸기](../literature/shdkej-content/Idea/Travel.md)

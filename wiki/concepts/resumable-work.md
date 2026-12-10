@@ -23,3 +23,7 @@ Z-403 · 기술과 운영
 - [도움 요청은 내가 어디까지 해 보았는지에서 시작한다](ask-at-blocker.md)
 - [에이전트 하나의 실패를 따라갈 수 있어야 역할을 더 나눌 수 있다](single-loop.md)
 - [에이전트가 끝냈다는 일을 어디까지 믿을 수 있을까?](../syntheses/finish-and-prove.md)
+
+## 인용한 자료의 문헌 메모
+
+- [막힌 일을 넘겨줄 때 어떤 시도까지 설명할까](../literature/shdkej-content/Integration/Work.md)

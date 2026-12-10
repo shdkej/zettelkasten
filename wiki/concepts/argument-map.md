@@ -23,3 +23,9 @@ Z-102 · 메모와 지식
 - [목록 화면에서 한 번에 읽는 양을 제한한다](bounded-query.md)
 - [모아 둔 노트는 언제 한 편의 글이 될까?](../syntheses/from-inbox-to-argument.md)
 - [큰 문서 하나에 계속 보태면 안 될까?](../queries/why-another-wiki.md)
+
+## 인용한 자료의 문헌 메모
+
+- [있는지도 잊은 노트를 다시 만나는 방법](../literature/shdkej-content/blog/Note_Management.md)
+- [조금씩 고치는 일은 언제 방향을 잃을까](../literature/shdkej-content/Human/Evolve.md)
+- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../literature/shdkej-content/Idea/Journal.md)
