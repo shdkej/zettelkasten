@@ -21,7 +21,9 @@ let graph,
   outgoing,
   incoming,
   selected,
-  allMode,
+  mode,
+  distribution,
+  sourceFilter = "",
   nearPage = 0,
   matches,
   limit,
@@ -44,10 +46,12 @@ function external(label, href, cls) {
   a.rel = "noopener noreferrer";
   return a;
 }
-function go(id, whole = false) {
+function go(id, nextMode = "near", extras = {}) {
   $("results").hidden = true;
   const params = new URLSearchParams({ note: id });
-  if (whole) params.set("map", "all");
+  if (nextMode !== "near") params.set("map", nextMode);
+  for (const [key, value] of Object.entries(extras))
+    if (value) params.set(key, value);
   const next = "#" + params;
   if (location.hash !== next) location.hash = next;
   else route();
@@ -59,16 +63,35 @@ function route() {
   const params = new URLSearchParams(location.hash.slice(1));
   const id = params.get("note");
   selected = notes.get(id) || notes.get("Z-2340") || graph.notes[0];
-  allMode = params.get("map") === "all";
+  const oldMode = mode;
+  const requested = params.get("map");
+  mode = ["near", "all", "sources", "topics", "path"].includes(requested)
+    ? requested
+    : "near";
   nearPage = 0;
-  $("near").setAttribute("aria-pressed", String(!allMode));
-  $("all").setAttribute("aria-pressed", String(allMode));
-  canvas.hidden = !allMode;
-  $("global-controls").hidden = !allMode;
-  $("neighborhood").hidden = allMode;
-  $("guide").textContent = allMode
-    ? "드래그로 이동 · 점을 눌러 읽기"
-    : "화살표를 따라 노트 열기";
+  for (const b of document.querySelectorAll(".switch button"))
+    b.setAttribute("aria-pressed", String(b.id === mode));
+  canvas.hidden = mode !== "all";
+  $("global-controls").hidden = mode !== "all";
+  $("neighborhood").hidden = mode !== "near";
+  const custom = mode !== "all" && mode !== "near";
+  const panel = $("lens");
+  panel.hidden = !custom;
+  $("pagination").hidden = true;
+  document.querySelector(".map-foot").hidden = custom;
+  if (custom) {
+    const savedScroll = oldMode === mode ? panel.scrollTop : 0;
+    panel.replaceChildren();
+    ({ sources: sourceView, topics: topicView, path: pathView })[mode](
+      panel,
+      params,
+    );
+    panel.scrollTop = savedScroll;
+  }
+  $("guide").textContent =
+    mode === "all"
+      ? "드래그로 이동 · 점을 눌러 읽기"
+      : "화살표를 따라 노트 열기";
   renderDetail();
   renderMap();
   $("reader").scrollTop = 0;
@@ -277,7 +300,7 @@ function transform() {
 }
 function drawAll() {
   drawFrame = 0;
-  if (!allMode) return;
+  if (mode !== "all") return;
   const w = stage.clientWidth,
     h = stage.clientHeight,
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -357,10 +380,10 @@ function redraw() {
   if (!drawFrame) drawFrame = requestAnimationFrame(drawAll);
 }
 function renderMap() {
-  if (allMode) {
+  if (mode === "all") {
     $("pagination").hidden = true;
     redraw();
-  } else nearMap();
+  } else if (mode === "near") nearMap();
 }
 function changeZoom(
   factor,
@@ -451,12 +474,12 @@ $("next-neighbors").onclick = () => {
   nearPage++;
   nearMap();
 };
-$("all").onclick = () => {
-  if (selected) go(selected.id, true);
-};
-$("near").onclick = () => {
-  if (selected) go(selected.id);
-};
+for (const button of document.querySelectorAll(".switch button")) {
+  button.onclick = () => {
+    if (!selected || mode === button.id) return;
+    go(selected.id, button.id);
+  };
+}
 
 function showResults() {
   if (!graph) return;
@@ -562,9 +585,17 @@ new ResizeObserver(() => {
 }).observe(stage);
 
 async function load() {
-  const response = await fetch("./graph.json", { credentials: "same-origin" });
-  if (!response.ok) throw new Error("load");
-  graph = await response.json();
+  const embedded = $("embedded-graph");
+  if (embedded) {
+    graph = JSON.parse(embedded.textContent);
+  } else {
+    const response = await fetch("./graph.json", {
+      credentials: "same-origin",
+    });
+    if (!response.ok) throw new Error("load");
+    graph = await response.json();
+  }
+  distribution = sourceGroups(graph.notes, graph.edges);
   notes = new Map(graph.notes.map((n) => [n.id, n]));
   outgoing = new Map();
   incoming = new Map();

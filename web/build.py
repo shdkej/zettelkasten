@@ -110,14 +110,40 @@ def build(output, revision):
     graph['revision'] = revision
     graph['regions'] = overview(graph)
     (output/'graph.json').write_text(json.dumps(graph, ensure_ascii=False, separators=(',', ':')))
-    for name in ('index.html', 'style.css', 'app.js'):
+    for name in ('index.html', 'style.css', 'views.js', 'app.js'):
         shutil.copyfile(root/'web'/name, output/name)
     print(f"{len(graph['notes']):,} notes, {len(graph['edges']):,} directed links")
+
+
+def offline_html(dist, target):
+    """Package exactly the web bundle for offline use, including its pinned graph."""
+    html = (dist/'index.html').read_text()
+    sheet = '<link rel="stylesheet" href="./style.css" />'
+    if sheet not in html:
+        raise ValueError('Stylesheet entry point not found')
+    html = html.replace(sheet, '<style>'+ (dist/'style.css').read_text() +'</style>')
+    # Use data, not executable JS, for note text. A literal '<' can close an HTML script element.
+    graph = (dist/'graph.json').read_text().replace('<', r'\u003c')
+    parts = ['<script type="application/json" id="embedded-graph">'+graph+'</script>']
+    for name in ('views.js', 'app.js'):
+        tag = '<script defer src="./'+name+'"></script>'
+        if tag not in html:
+            raise ValueError('Missing web script '+name)
+        html = html.replace(tag, '')
+        code = (dist/name).read_text()
+        if '</script' in code.lower():
+            raise ValueError('Embedded script terminator in '+name)
+        parts.append('<script>'+code+'</script>')
+    target.write_text(html.replace('</body>', '\n'.join(parts)+'</body>'))
+
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--revision', required=True)
+    parser.add_argument('--offline-html', type=Path, help='Also write the private single-file reader here')
     args = parser.parse_args()
     build(args.output, args.revision)
+    if args.offline_html:
+        offline_html(args.output,args.offline_html)
