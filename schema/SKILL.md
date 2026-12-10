@@ -1,6 +1,6 @@
 ---
-name: agent-wiki-2
-description: 에이전트위키 2판에서 질문에 답하고 새 원문을 기존 판단과 연결할 때 쓴다.
+name: zettelkasten
+description: 제텔카스텐에서 질문에 답하고 새 원문을 기존 판단과 연결할 때 쓴다.
 ---
 
 # 위키를 읽고 갱신하는 법
