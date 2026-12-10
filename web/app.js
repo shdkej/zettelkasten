@@ -199,6 +199,7 @@ function nearMap() {
   const pages = Math.max(1, Math.ceil(peers.length / perPage));
   nearPage = Math.max(0, Math.min(nearPage, pages - 1));
   const visible = peers.slice(nearPage * perPage, (nearPage + 1) * perPage);
+  const fieldHeight = pages > 1 ? h - 48 : h;
   const group = $("points"),
     wires = $("wires");
   group.replaceChildren();
@@ -252,7 +253,7 @@ function nearMap() {
     group.append(el);
     boxes.set(n.id, { x, y, w: el.offsetWidth / 2, h: el.offsetHeight / 2 });
   }
-  point(selected, w * 0.5, h * 0.49, true);
+  point(selected, w * 0.5, fieldHeight * 0.49, true);
   visible.forEach(({ n }, i) => {
     const col = i % 2,
       row = Math.floor(i / 2);
@@ -263,7 +264,7 @@ function nearMap() {
     else if (totalRows === 1) ypos = col ? 0.69 : 0.29;
     else if (totalRows === 2) ypos = row === 0 ? 0.28 : 0.72;
     else ypos = [0.16, 0.495, 0.825][row];
-    point(n, xpos * w, ypos * h, false);
+    point(n, xpos * w, ypos * fieldHeight, false);
   });
   for (const { n, edges } of visible) {
     const a = boxes.get(selected.id),
