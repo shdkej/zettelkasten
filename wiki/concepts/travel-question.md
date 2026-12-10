@@ -14,11 +14,17 @@ Z-206 · 생활과 관찰
 
 - [Travel.md · 8–26행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Idea/Travel.md#L8-L26) · [출처 대장](../sources/personal-idea.md#s-ca7f3c2c6af4ce)
 
+- `Idea/Travel.md` · [10–28행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Idea/Travel.md#L10-L28) · [출처 대장](../sources/personal-idea.md#s-ca7f3c2c6af4ce)
+
 ## 이 카드를 인용한 글
 
 - [사진 한 장에 붙인 해석은 다음 관찰에서 시험한다](observed-photo.md)
 - [장소가 이미 준 조건이 설계의 출발점이 된다](constraint-material.md)
 - [여행의 한 장면이 다른 사람에게 읽힐 글이 되려면?](../syntheses/from-street-to-story.md)
+
+- [생활 문화와 시대의 흔적은 서로 다른 시간 눈금으로 본다](z-1958.md)
+- [여행 콘텐츠를 도시 목록 대신 하나의 관찰 질문으로 조직할 수 있을까](z-1961.md)
+- [도시의 역사는 잘 알려진 인물 하나를 따라가며 읽을 수 있다](z-1963.md)
 
 ## 같은 질문으로 찾아볼 문헌
 
@@ -30,3 +36,7 @@ Z-206 · 생활과 관찰
 ## 인용한 자료의 문헌 메모
 
 - [여행지에서 눈에 들어온 불편을 질문으로 바꾸기](../sources/personal-idea-travel.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+무엇이 유명한가와 사람들이 어디서 시간을 쓰는가는 서로 다른 풍경을 보여 준다. 지리와 재료가 생활·건축에 남긴 자국을 보는 식으로 질문을 구체화할 수 있다. [10–28행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Idea/Travel.md#L10-L28)

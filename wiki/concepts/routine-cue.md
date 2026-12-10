@@ -14,9 +14,13 @@ Z-203 · 생활과 관찰
 
 - [Routine.md · 124–132행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Routine.md#L124-L132) · [출처 대장](../sources/personal-health.md#s-822e3f0a3f11df)
 
+- `Health/Routine.md` · [150–163행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Routine.md#L150-L163) · [출처 대장](../sources/personal-health.md#s-822e3f0a3f11df)
+
 ## 이 카드를 인용한 글
 
 - [회고의 배움을 다음번에 답할 질문으로 바꾼다](learning-trigger.md)
+
+- [출근하지 않는 날에는 30분짜리 집중 한 번을 시작 기준으로 정했다](z-1643.md)
 
 ## 같은 질문으로 찾아볼 문헌
 
@@ -27,3 +31,7 @@ Z-203 · 생활과 관찰
 ## 인용한 자료의 문헌 메모
 
 - [컴퓨터를 켠 직후와 주간 회고에는 서로 다른 일을 두기](../sources/personal-health-routine.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+컴퓨터를 켜면 노트를 정리하거나 출근길에 오늘의 할 일을 정하는 예다. 기상에는 음악과 미리 준비한 아침처럼 첫 동작의 문턱을 낮출 후보를 적었다. [124–132행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Routine.md#L124-L132) · [150–163행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Routine.md#L150-L163)

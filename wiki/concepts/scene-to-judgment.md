@@ -14,7 +14,7 @@ Z-306 · 물건과 표현
 ## 근거
 
 - [INSTAGRAM_CAROUSEL_PROMPT_SYSTEM.md · 3–15행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/openclaw-system/docs/content/INSTAGRAM_CAROUSEL_PROMPT_SYSTEM.md#L3-L15) · [출처 대장](../sources/operations-docs.md#s-905a35bff27f57)
-- [Blogging.md · 412–419행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Blogging.md#L412-L419) · [출처 대장](../sources/personal-communication.md#s-01143bdfe9b393)
+- [Blogging.md · 411–418행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Blogging.md#L411-L418) · [출처 대장](../sources/personal-communication.md#s-01143bdfe9b393)
 - [content-amalfi-ravello-day-reel-20260918.md · 31–34행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/infinity/archive/upstream/content-amalfi-ravello-day-reel-20260918.md#L31-L34) · [출처 대장](../sources/infinity-other.md#s-0cd1b9b06e111d)
 
 ## 이 카드를 인용한 글

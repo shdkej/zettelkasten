@@ -15,10 +15,16 @@ Z-401 · 기술과 운영
 - [Architecture.md · 9–25행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Fundamental/Architecture.md#L9-L25) · [출처 대장](../sources/personal-fundamental.md#s-9a4bf19709cc1d)
 - [Product.md · 529–539행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Deep%20Knowledge/Product.md#L529-L539) · [출처 대장](../sources/personal-deep-knowledge.md#s-142a9aa0e2d572)
 
+- `Deep Knowledge/Product.md` · [341–355행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Deep%20Knowledge/Product.md#L341-L355) · [출처 대장](../sources/personal-deep-knowledge.md#s-142a9aa0e2d572)
+- `Fundamental/Architecture.md` · [72–80행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Fundamental/Architecture.md#L72-L80) · [출처 대장](../sources/personal-fundamental.md#s-9a4bf19709cc1d)
+
 ## 이 카드를 인용한 글
 
 - [좋은 문서는 다음 수정자가 고칠 곳을 찾게 한다](working-document.md)
 - [티지오와 606에서 ‘쓰기 쉽다’는 말은 어떻게 다를까?](../syntheses/design-for-change.md)
+
+- [환경에 유리한 제품이 사용자가 먼저 고를 만큼 좋아질 수 있을까?](z-1245.md)
+- [장애가 터진 뒤에만 설명할 수 있는 구조는 운영하기 어렵다](z-1253.md)
 
 ## 같은 질문으로 찾아볼 문헌
 
@@ -33,3 +39,9 @@ Z-401 · 기술과 운영
 
 - [맞는 렌치를 찾는 수고를 제품이 덜어 줄 수 있을까](../sources/personal-deep-knowledge-product.md)
 - [변경 범위를 줄이는 설계는 어디에서 막힐까](../sources/personal-fundamental-architecture.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+인스턴스 사양을 바꾸는 일과 다른 팀이 이미 호출하는 인터페이스를 바꾸는 일의 비용은 다르다. 결정 시점은 바뀔 가능성과 영향을 함께 보고 정한다. [9–21행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Fundamental/Architecture.md#L9-L21) · [72–80행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Fundamental/Architecture.md#L72-L80)
+
+건물을 지은 뒤 옮기는 일을 비유로 들었다. 로그인을 나중에 붙일 수 있는 경우와 초기 사용 행태를 놓치기 전에 측정을 붙여야 하는 경우를 구별한다. [341–355행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Deep%20Knowledge/Product.md#L341-L355) · [529–539행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Deep%20Knowledge/Product.md#L529-L539)

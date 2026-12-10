@@ -12,7 +12,7 @@ source_blob: 4f673484d7dfb3806fbe5809b24deedbbd69d3e7
 
 ## 이 그림을 가리키는 글
 
-- [긴 에이전트 위키에서 필요한 근거를 찾으려면](personal-deep-knowledge-ai.md) · [원문 1020행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Deep%20Knowledge/AI.md#L1020) · 파일명 일치 후보
+- [긴 에이전트 위키에서 필요한 근거를 찾으려면](personal-deep-knowledge-ai.md) · [원문 1018행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Deep%20Knowledge/AI.md#L1018) · 파일명 일치 후보
 
 같은 바이트로 저장된 파일 · [반도체부터 응용 서비스까지 쌓아 올린 AI 산업 그림](personal-img-pasted-image-20250726151858.png.md)
 

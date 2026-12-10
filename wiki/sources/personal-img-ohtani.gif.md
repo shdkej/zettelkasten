@@ -12,6 +12,6 @@ source_blob: 8de4485c5f3f26745dff0f291bb87f866dad70d4
 
 ## 이 그림을 가리키는 글
 
-- [검색으로 들어온 독자에게 어디부터 보여 줄까](personal-communication-blogging.md) · [원문 244행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Blogging.md#L244) · 원문 경로 일치
+- [검색으로 들어온 독자에게 어디부터 보여 줄까](personal-communication-blogging.md) · [원문 243행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Blogging.md#L243) · 원문 경로 일치
 
 [원본 img/ohtani.gif](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/img/ohtani.gif) · [출처 대장](personal-img.md#s-28da12cb06542a) · [개인 노트와 첨부](index.md#personal)

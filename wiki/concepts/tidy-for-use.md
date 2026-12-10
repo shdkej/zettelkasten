@@ -15,6 +15,8 @@ Z-208 · 생활과 관찰
 - [Cleaning.md · 21–36행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Cleaning.md#L21-L36) · [출처 대장](../sources/personal-health.md#s-74ab81d5972eeb) · 원본 원장 검토 대기 · 이 판에서 해당 구간 대조
 - [Cleaning.md · 96–106행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Cleaning.md#L96-L106) · [출처 대장](../sources/personal-health.md#s-74ab81d5972eeb) · 원본 원장 검토 대기 · 이 판에서 해당 구간 대조
 
+- `Health/Cleaning.md` · [38–55행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Cleaning.md#L38-L55) · [출처 대장](../sources/personal-health.md#s-74ab81d5972eeb)
+
 ## 이 카드를 인용한 글
 
 - [생활과 관찰 주제 색인](../index.md)
@@ -28,3 +30,7 @@ Z-208 · 생활과 관찰
 ## 인용한 자료의 문헌 메모
 
 - [정리한 다음, 무엇을 다시 찾을 수 있을까](../sources/personal-health-cleaning.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+어디에 무엇이 있는지 파악하고 중요한 일에 집중하려고 관리 대상을 줄인다. 필요한 최소량은 환경과 사람마다 다르고 뜻밖의 발견이 주는 기쁨도 있다. [38–55행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Cleaning.md#L38-L55) · [96–104행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Health/Cleaning.md#L96-L104)

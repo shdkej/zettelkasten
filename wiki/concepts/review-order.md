@@ -14,10 +14,14 @@ Z-601 · 소통과 협업
 
 - [Teamwork.md · 354–362행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Teamwork.md#L354-L362) · [출처 대장](../sources/personal-communication.md#s-b48cfa7266c9c3)
 
+- `Communication/Teamwork.md` · [354–363행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Teamwork.md#L354-L363) · [출처 대장](../sources/personal-communication.md#s-b48cfa7266c9c3)
+
 ## 이 카드를 인용한 글
 
 - [작은 메모의 크기는 두 번째 용도가 정한다](reusable-notes.md)
 - [인계에는 마지막으로 재현해 본 상태를 남긴다](resumable-work.md)
+
+- [낯선 코드는 한 동작을 실행하고 바꿀 곳을 짚으며 읽는다](z-1098.md)
 
 ## 같은 질문으로 찾아볼 문헌
 
@@ -28,3 +32,7 @@ Z-601 · 소통과 협업
 ## 인용한 자료의 문헌 메모
 
 - [회의에 없었던 한 사람에게 맥락을 건네는 일](../sources/personal-communication-teamwork.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+큰 변경은 놓치는 부분이 생기고 잘게 쪼갠 변경은 합치는 부담이 늘어난다. 어떤 이슈가 어떤 파일을 거쳐 해결되는지 미리 적으면 적절한 분량을 판단하기 쉽다. [354–363행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Teamwork.md#L354-L363)

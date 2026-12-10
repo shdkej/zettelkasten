@@ -17,6 +17,8 @@ Z-102 · 메모와 지식
 - [Note_Management.md · 181–199행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Note_Management.md#L181-L199) · [출처 대장](../sources/personal-blog.md#s-6a652721826787)
 - [Evolve.md · 546–549행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Human/Evolve.md#L546-L549) · [출처 대장](../sources/personal-human.md#s-4f2260053571d6)
 
+- `Idea/Journal.md` · [540–568행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Idea/Journal.md#L540-L568) · [출처 대장](../sources/personal-idea.md#s-0955a871e4e5d3)
+
 ## 이 카드를 인용한 글
 
 - [작은 메모의 크기는 두 번째 용도가 정한다](reusable-notes.md)
@@ -24,8 +26,14 @@ Z-102 · 메모와 지식
 - [모아 둔 노트는 언제 한 편의 글이 될까?](../syntheses/from-inbox-to-argument.md)
 - [큰 문서 하나에 계속 보태면 안 될까?](../queries/why-another-wiki.md)
 
+- [만다라트의 고정 칸은 기록이 늘면서 다시 넘쳤다](z-2347.md)
+
 ## 인용한 자료의 문헌 메모
 
 - [있는지도 잊은 노트를 다시 만나는 방법](../sources/personal-blog-note-management.md)
 - [조금씩 고치는 일은 언제 방향을 잃을까](../sources/personal-human-evolve.md)
 - [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../sources/personal-idea-journal.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+문서를 적은 수로 고정하면 하나가 지나치게 비대해진다. 원래 메모들을 그대로 두고 현재 질문에 맞게 새 흐름으로 엮으면 같은 근거를 다시 쓸 수 있다. [540–568행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Idea/Journal.md#L540-L568)

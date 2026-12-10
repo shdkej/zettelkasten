@@ -19,6 +19,15 @@ Odoo의 화면을 고친 뒤 컨테이너를 다시 띄웠다. 외부 폴더에 
 - [Odoo 보기 수정 뒤에 다시 연 프로젝트 보드](personal-img-after-update.png.md) · [원문 133행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Deploy_ERP_server_story.md#L133) · 원문 경로 일치
 - [컨테이너 밖에서 데이터가 남는 위치를 찾은 화면](personal-img-docker-volume.png.md) · [원문 187행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Deploy_ERP_server_story.md#L187) · 원문 경로 일치
 
+<a id="ideas"></a>
+
+## 이 글에서 꺼낸 생각 4개
+
+- [ERP 한 벌을 다시 띄우려면 서비스 사이의 관계도 저장해야 한다](../concepts/z-2312.md) · 판단 · 9행부터
+- [컨테이너를 지웠다 다시 띄워 보니 남는 수정과 사라지는 수정이 갈렸다](../concepts/z-2313.md) · 사례 · 111행부터
+- [이미지 빌드와 서비스 조합은 서로 다른 변경을 맡길 수 있다](../concepts/z-2314.md) · 판단 · 150행부터
+- [상태 감시를 붙인 뒤에도 ERP의 배포 작업은 남아 있었다](../concepts/z-2315.md) · 사례 · 220행부터
+
 ## 함께 읽기
 
 - [작은 개인 클러스터에서 먼저 잡아먹은 메모리](personal-blog-my-space.md) — 시스템을 다시 띄운 뒤에도 무엇이 남아야 하는지 개인 인프라와 업무 앱에서 각각 시험한다.

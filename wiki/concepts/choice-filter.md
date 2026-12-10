@@ -17,10 +17,14 @@ Z-202 · 생활과 관찰
 - [Decision_Monitor_Size.md · 62–73행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Decision_Monitor_Size.md#L62-L73) · [출처 대장](../sources/personal-blog.md#s-fe28edeed0bd54)
 - [Decision_Monitor_Size.md · 88–96행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Decision_Monitor_Size.md#L88-L96) · [출처 대장](../sources/personal-blog.md#s-fe28edeed0bd54)
 
+- `blog/Decision_Monitor_Size.md` · [62–79행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Decision_Monitor_Size.md#L62-L79) · [89–102행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Decision_Monitor_Size.md#L89-L102) · [출처 대장](../sources/personal-blog.md#s-fe28edeed0bd54)
+
 ## 이 카드를 인용한 글
 
 - [결정 기록에는 버린 선택지가 남아야 한다](decision-context.md)
 - [티지오와 606에서 ‘쓰기 쉽다’는 말은 어떻게 다를까?](../syntheses/design-for-change.md)
+
+- [한눈에 들어오는 화면이 읽기에도 가장 빠를까?](z-2311.md)
 
 ## 같은 질문으로 찾아볼 문헌
 
@@ -33,3 +37,7 @@ Z-202 · 생활과 관찰
 
 - [노트북 크기를 화면에 보이는 코드 줄 수로 비교하기](../sources/personal-blog-decision-monitor-size.md)
 - [후보 셋이 남아도 결정을 못 하면 무엇을 더 비교할까](../sources/personal-health-decision.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+집에 보조 모니터가 있으면 작은 노트북도 편하지만 장기 체류 때는 단독 화면이 좁다. 머무는 기간과 자리를 옮기는 횟수가 적당한 조합을 바꾼다. [62–79행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Decision_Monitor_Size.md#L62-L79) · [89–102행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/Decision_Monitor_Size.md#L89-L102)

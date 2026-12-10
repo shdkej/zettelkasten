@@ -18,6 +18,8 @@ Z-101 · 메모와 지식
 - [Journal.md · 558–568행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Idea/Journal.md#L558-L568) · [출처 대장](../sources/personal-idea.md#s-0955a871e4e5d3)
 - [zettel.png · 이미지](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/img/zettel.png) · [출처 대장](../sources/personal-img.md#s-aab8d251476864)
 
+- `Idea/Journal.md` · [524–539행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Idea/Journal.md#L524-L539) · [출처 대장](../sources/personal-idea.md#s-0955a871e4e5d3)
+
 ## 이 카드를 인용한 글
 
 - [북마크에는 다시 열 이유를 적는다](bookmark-context.md)
@@ -30,3 +32,7 @@ Z-101 · 메모와 지식
 - [있는지도 잊은 노트를 다시 만나는 방법](../sources/personal-blog-note-management.md)
 - [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../sources/personal-idea-journal.md)
 - [카드 여러 묶음을 따로 꺼낼 수 있는 서랍장](../sources/personal-img-zettel.png.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+긴 문서에서는 일부만 가져오기 어렵고 잘게 자르면 옆 파일을 계속 열어야 한다. 독립적으로 읽으면서 두 번째 맥락에서도 쓸 수 있는 단위를 찾아야 한다. [524–539행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Idea/Journal.md#L524-L539)

@@ -15,9 +15,14 @@ Z-603 · 소통과 협업
 - [Feedback.md · 95–105행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Feedback.md#L95-L105) · [출처 대장](../sources/personal-communication.md#s-81bdd7c8440fc7)
 - [Feedback.md · 137–143행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Feedback.md#L137-L143) · [출처 대장](../sources/personal-communication.md#s-81bdd7c8440fc7)
 
+- `Communication/Feedback.md` · [119–144행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Feedback.md#L119-L144) · [출처 대장](../sources/personal-communication.md#s-81bdd7c8440fc7)
+
 ## 이 카드를 인용한 글
 
 - [반복 실험에는 시작 전에 정한 평가 기준이 필요하다](bounded-experiment.md)
+
+- [빠른 알림도 같은 신호를 반복하면 인터럽트가 된다](z-1048.md)
+- [방향을 정하는 말에는 무엇을 할 것인지도 들어가야 한다](z-1749.md)
 
 ## 같은 질문으로 찾아볼 문헌
 
@@ -29,3 +34,7 @@ Z-603 · 소통과 협업
 ## 인용한 자료의 문헌 메모
 
 - [피드백을 얼마나 빨리 주어야 할까](../sources/personal-communication-feedback.md)
+
+## 이 생각을 다시 쓴 사례와 질문
+
+메신저 통지는 빠르지만 개발 흐름을 끊을 수 있고 정기 통지는 익숙한 잡음이 될 수 있다. 결과를 사용할 사람의 작업 환경을 중심으로 채널과 시간을 고른다. [119–144행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/Communication/Feedback.md#L119-L144)

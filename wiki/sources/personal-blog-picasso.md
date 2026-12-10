@@ -22,10 +22,19 @@ source_blob: 6538c34e91f2dce20534fba4f8e1c78df962e9cf
 - [손의 수를 지적하는 영상 속 한 장면](personal-img-chim-ai.png.md) · [원문 33행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/picasso.md#L33) · 원문 경로 일치
 - [전시실 벽에서 본 르코르뷔지에 회화](personal-img-lecorbigue.png.md) · [원문 41행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/picasso.md#L41) · 원문 경로 일치
 
+<a id="ideas"></a>
+
+## 이 글에서 꺼낸 생각 5개
+
+- [새 도구가 나타나면 기존 매체만 할 수 있는 질문이 드러난다](../concepts/creative-medium.md) · 기존 근거 카드
+- [오디오 해설이 무심히 지나친 입체파 그림을 다시 보게 했다](../concepts/z-2353.md) · 사례 · 15행부터
+- [기존 도구의 한계를 아는 전문가가 새 도구도 더 잘 쓸까?](../concepts/z-2354.md) · 질문 · 27행부터
+- [회화가 사진에 답한 방식을 개발자의 AI 대응에 어디까지 옮길 수 있을까?](../concepts/z-2355.md) · 질문 · 35행부터
+- [입체주의 전시의 끝에서 미술관 건축가의 그림을 만났다](../concepts/z-2356.md) · 사례 · 41행부터
+
 ## 함께 읽기
 
 - [촬영장의 슬레이트에서 작품 감상까지](personal-deep-knowledge-creator.md) — 그림을 본 첫인상과 작품이 만들어진 배경을 안 뒤의 해석이 달라지는 장면을 비교할 수 있다.
 - [유닉스와 입체파에서 찾는 기술 변화의 앞뒤](personal-idea-history.md) — 사진 이후의 회화라는 같은 사례를 역사 연표와 개인 전시 감상에서 각각 다룬다.
-- 이 자료를 인용한 카드 · [새 도구가 나타나면 기존 매체만 할 수 있는 질문이 드러난다](../concepts/creative-medium.md)
 
 [원본 blog/picasso.md](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/picasso.md) · [출처 대장](personal-blog.md#s-c47309e7cdf23a) · [개인 노트와 첨부](index.md#personal)

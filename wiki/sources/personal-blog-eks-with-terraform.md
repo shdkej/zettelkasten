@@ -16,6 +16,17 @@ source_blob: 5abd6dee47d99d9483a17baf7603f2df68c8ba01
 
 - [파드 수의 변화를 터미널에서 확인한 순간](personal-img-hpa.png.md) · [원문 262행](https://github.com/shdkej/knowledge-lab/blob/5f023aa358bb73332f08915902c486fe82ed3eee/source/shdkej-content/blog/EKS_with_terraform.md#L262) · 원문 경로 일치
 
+<a id="ideas"></a>
+
+## 이 글에서 꺼낸 생각 6개
+
+- [관리형 클러스터를 만들었다고 작업을 실행할 노드까지 생기지는 않는다](../concepts/z-2322.md) · 판단 · 11행부터
+- [콘솔과 선언 파일을 대조하면 기본으로 맡긴 설정이 보인다](../concepts/z-2323.md) · 사례 · 181행부터
+- [노드 그룹 생성 실패는 실험 서브넷의 주소 할당 설정과 연결됐다](../concepts/z-2324.md) · 사례 · 195행부터
+- [클러스터 생성·관리 도구의 연결·외부 서비스 노출은 각각 따로 확인한다](../concepts/z-2325.md) · 판단 · 218행부터
+- [파드 자동 확장과 노드 자동 확장은 별도로 검증한다](../concepts/z-2326.md) · 판단 · 235행부터
+- [클러스터를 지운 뒤 남은 자원까지 관리형 서비스의 비용에 넣었나?](../concepts/z-2327.md) · 질문 · 298행부터
+
 ## 함께 읽기
 
 - [다시 만들 수 있는 서버를 운영의 기준으로 삼기](personal-fundamental-infra.md) — 인프라를 재현하려는 목표와 관리형 클러스터 실험에서 직접 검증한 범위를 대조할 수 있다.

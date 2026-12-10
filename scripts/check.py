@@ -105,7 +105,7 @@ def check_literature(meta, records, documents, ids, targets, hits):
     return len(expected)
 
 
-def check_documents(meta, records):
+def check_documents(meta, records, source_lines):
     documents = {p.resolve(): p.read_text() for p in ROOT.rglob('*.md') if '.git' not in p.parts}
     ids = {}
     for page in sorted((ROOT / 'wiki/concepts').glob('*.md')):
@@ -129,7 +129,7 @@ def check_documents(meta, records):
                         match = RANGE.fullmatch(uri.fragment)
                         require(match is not None, raw)
                         start, end = int(match[1]), int(match[2] or match[1])
-                        require(1 <= start <= end <= records[path].get('lines', 0), raw)
+                        require(1 <= start <= end <= source_lines.get(path, records[path].get('lines', 0)), raw)
                     if page in ids:
                         citations[path].add(ids[page])
                         require(uri.fragment or records[path]['read'] in ('raster', 'video', 'vector', 'font'), raw)
@@ -140,6 +140,8 @@ def check_documents(meta, records):
                 require(uri.fragment in anchor_sets.get(target, ()), f'{page.name}: {raw}')
                 hits[page].add((target, uri.fragment))
             targets[page].add(target)
+    numbered_cards = {number: note for note, number in ids.items()}
+    source_indexed_cards = set()
     for key, row in records.items():
         page = ROOT / row['page']
         require(documents[page].count(f'id="{row["id"]}"') == 1, key)
@@ -149,13 +151,27 @@ def check_documents(meta, records):
         if row.get('companion'):
             mapped.add(row['companion'])
         listed = {(page.parent / unquote(urlsplit(x).path)).resolve() for x in LINK.findall(ledger_line) if not urlsplit(x).scheme}
-        require({ids[p] for p in listed if p in ids} == mapped, 'Source row backlinks: '+key)
-        for note, number in ids.items():
-            if number in mapped:
-                require((page, row['id']) in hits[note], 'Missing return to source row: '+key)
+        listed_numbers = {ids[p] for p in listed if p in ids}
+        if row.get('memo'):
+            memo = ROOT / row['memo']
+            if (memo, 'ideas') in hits[page]:
+                require(any((page.parent / unquote(urlsplit(x).path)).resolve() == memo
+                            and urlsplit(x).fragment == 'ideas' for x in LINK.findall(ledger_line)),
+                        'Missing link to ideas in source row: '+key)
+                section = documents[memo].split('<a id="ideas"></a>\n', 1)[1].split('\n## 함께 읽기', 1)[0]
+                idea_links = {(memo.parent / unquote(x)).resolve() for x in LINK.findall(section)
+                              if x.startswith('../concepts/')}
+                numbers = {ids[p] for p in idea_links}
+                require(numbers == set(row['cards']), 'Ideas in memo differ from its citations: '+key)
+                listed_numbers |= numbers
+                source_indexed_cards.update(idea_links)
+        require(listed_numbers == mapped, 'Source row backlinks: '+key)
+        for number in mapped:
+            note = numbered_cards[number]
+            require((page, row['id']) in hits[note], 'Missing return to source row: '+key)
     index = ROOT / 'wiki/index.md'
     for page, number in ids.items():
-        require(page in targets[index], f'Unindexed card: {page}')
+        require(page in targets[index] or page in source_indexed_cards, f'Unindexed card: {page}')
         require(any(number in members for members in citations.values()), f'No evidence: {page}')
         section = documents[page].split('## 이어 읽기\n',1)[1].split('\n## ',1)[0]
         peers = [(page.parent / link).resolve() for link in LINK.findall(section)]
@@ -180,6 +196,7 @@ def check_documents(meta, records):
 
 
 def check_snapshot(source, meta, records, changes):
+    source_lines = {}
     tree = split_tree(source, meta['revision'])
     require(tree.keys() == records.keys(), 'Source inventory differs from the Git tree')
     actual_tree = git(source, 'rev-parse', meta['revision']+':source').decode().strip()
@@ -191,6 +208,7 @@ def check_snapshot(source, meta, records, changes):
         require(len(data) == row['bytes'], 'Byte count: '+path)
         if 'lines' in row:
             require(len(data.decode('utf-8-sig').splitlines()) == row['lines'], 'Line count: '+path)
+            source_lines[path] = data.count(b'\n') + int(bool(data) and not data.endswith(b'\n'))
     if changes:
         target = git(source, 'rev-parse', '--verify', '--end-of-options', changes+'^{commit}').decode().strip()
         other = split_tree(source, target)
@@ -199,6 +217,7 @@ def check_snapshot(source, meta, records, changes):
             cards = ', '.join('Z-'+n for n in records.get(path, {}).get('cards', []))
             print(path, cards or '직접 인용 없음', sep='  ')
         print('변경 경로', len(changed))
+    return source_lines
 
 
 def main():
@@ -211,9 +230,8 @@ def main():
     meta = json.loads((ROOT/'catalog/source.json').read_text())
     records = read_catalog()
     require(len(records) == meta['files'] and sum(r['bytes'] for r in records.values()) == meta['bytes'], 'Inventory totals')
-    cards, docs, literature = check_documents(meta, records)
-    if args.source:
-        check_snapshot(args.source, meta, records, args.changes)
+    source_lines = check_snapshot(args.source, meta, records, args.changes) if args.source else {}
+    cards, docs, literature = check_documents(meta, records, source_lines)
     print(f'검증 통과 · 원자료 {len(records)}개 · 카드 {cards}장 · shdkej-content 문헌 메모 {literature}개 · Markdown {docs}개')
     print('판독 집계', dict(sorted(Counter(r['read'] for r in records.values()).items())))
 
