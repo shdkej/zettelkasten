@@ -1,0 +1,15 @@
+[Unit]
+Description=Private note map
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -B %h/.local/share/zettelkasten-web/current/server.py %h/.local/share/zettelkasten-web/current/dist %h/.local/share/zettelkasten-web/owner
+Restart=on-failure
+RestartSec=2
+UMask=0077
+NoNewPrivileges=yes
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=default.target

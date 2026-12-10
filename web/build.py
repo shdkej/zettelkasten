@@ -1,0 +1,123 @@
+"""Export a self-contained reader from the wiki's authored links and source ledger."""
+from layout import overview
+
+import argparse
+import json
+import posixpath
+import re
+import shutil
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+LINK = re.compile(r'!?\[([^\]\n]*)\]\(([^)\s]+)\)')
+CARD = re.compile(r'^Z-(\d+) · (.+)$', re.M)
+TEXT = re.compile(r'^# (.+)$', re.M)
+ORIGIN = 'https://github.com/shdkej/'
+ESSAYS = {'comparisons': '비교', 'queries': '탐구', 'syntheses': '종합'}
+
+
+def plain(line):
+    return LINK.sub(lambda m: m[1], line).strip().strip('|').strip()
+
+
+def build_graph(root):
+    rows = [json.loads(line) for f in sorted((root/'catalog/entries').glob('*.jsonl'))
+            for line in f.read_text().splitlines()]
+    memos = {r['memo']: r for r in rows if r.get('memo')}
+    paths = [root / p for p in memos]
+    for group in ['concepts', *ESSAYS]:
+        paths.extend(sorted((root / 'wiki' / group).glob('*.md')))
+    notes, by_path, documents = {}, {}, {}
+    for path in paths:
+        rel = path.relative_to(root).as_posix()
+        doc = path.read_text()
+        header = TEXT.search(doc)
+        body = doc[header.end():].strip().splitlines()
+        card = CARD.search(doc)
+        source = memos.get(rel)
+        if source:
+            key, kind, group = source['id'], '문헌', source['path'].removeprefix('source/shdkej-content/')
+        elif path.parent.name == 'concepts':
+            key = 'Z-' + card[1]
+            kind = card[2] if card[2] in ('판단', '사례', '질문') else '개념'
+            group = card[2] if kind == '개념' else ''
+        else:
+            key, kind, group = path.stem, ESSAYS[path.parent.name], ''
+        paragraphs = []
+        refs = {}
+        for line in body:
+            for label, url in LINK.findall(line):
+                if url.startswith(ORIGIN+'knowledge-lab/blob/'):
+                    refs[url] = (unquote(urlsplit(url).path).rsplit('/',1)[-1] + (' · '+urlsplit(url).fragment if '#' in url else ''))
+        for line in body:
+            if line.startswith(('## ', '<a ')):
+                break
+            if not line.strip() or line.startswith(('Z-', '![')):
+                continue
+            stripped = LINK.sub('', line).strip()
+            if stripped:
+                paragraphs.append(stripped if not line.startswith('|') else plain(line))
+        if key in notes:
+            raise ValueError('Duplicate note ID: '+key)
+        notes[key] = dict(id=key, type=kind, title=header[1], body=paragraphs, group=group,
+                          refs=[[label, url] for url,label in refs.items()], path=rel)
+        by_path[rel] = key
+        documents[key] = body
+    edges = {}
+
+    def connect(start, end, relation, reason=''):
+        if end and start != end:
+            edges.setdefault((start, end, relation), reason)
+
+    for key, lines in documents.items():
+        note = notes[key]
+        section = ''
+        for line in lines:
+            if line.startswith('## '):
+                section = line[3:].strip()
+                continue
+            for match in LINK.finditer(line):
+                href = urlsplit(match[2])
+                if href.scheme or href.netloc or not href.path:
+                    continue
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(note['path']), unquote(href.path)))
+                end = by_path.get(target)
+                if not end or '이 카드를 인용한 글' in section:
+                    continue
+                reason = line[match.end():].lstrip(' ·—-').strip()
+                if note['type'] in ESSAYS.values():
+                    connect(key, end, '인용', LINK.sub('', line).strip())
+                elif notes[end]['type'] == '문헌' and note['type'] == '문헌':
+                    connect(key, end, '관련 문헌', reason)
+                elif key.startswith('Z-') and end.startswith('Z-') and section != '근거':
+                    connect(key, end, '이어 읽기', reason)
+    for path, row in memos.items():
+        companion = row.get('companion')
+        if companion and companion not in row['cards']:
+            connect(by_path[path], 'Z-'+companion, '관련 카드')
+        for number in row['cards']:
+            key = 'Z-'+number
+            connect(key, by_path[path], '출처')
+            if not notes[key]['group']:
+                notes[key]['group'] = notes[by_path[path]]['group']
+    return {'notes': list(notes.values()), 'edges': [[*edge, reason] for edge, reason in edges.items()]}
+
+
+def build(output, revision):
+    root = Path(__file__).resolve().parents[1]
+    output.mkdir(parents=True, exist_ok=True)
+    graph = build_graph(root)
+    graph['revision'] = revision
+    graph['regions'] = overview(graph)
+    (output/'graph.json').write_text(json.dumps(graph, ensure_ascii=False, separators=(',', ':')))
+    for name in ('index.html', 'style.css', 'app.js'):
+        shutil.copyfile(root/'web'/name, output/name)
+    print(f"{len(graph['notes']):,} notes, {len(graph['edges']):,} directed links")
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--revision', required=True)
+    args = parser.parse_args()
+    build(args.output, args.revision)

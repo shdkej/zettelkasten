@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light" />
+    <title>노트 지도 · 제텔카스텐</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="./" aria-label="제텔카스텐 첫 화면"
+        ><span class="mark" aria-hidden="true">✳</span> 제텔카스텐</a
+      >
+      <span class="mast-rule"></span><span class="edition">Zettelkasten</span>
+      <div class="searchbox" role="search">
+        <label for="search" class="sr">모든 노트 검색</label
+        ><span aria-hidden="true" class="lens"></span>
+        <input
+          type="search"
+          id="search"
+          placeholder="제목, 본문, 카드 번호 검색"
+          autocomplete="off"
+          aria-controls="results"
+        />
+        <kbd>/</kbd>
+        <div id="results" hidden></div>
+      </div>
+    </header>
+    <main>
+      <section class="map-column" aria-labelledby="map-title">
+        <div class="map-heading">
+          <div>
+            <h1 id="map-title">노트 지도</h1>
+            <p id="totals" role="status">노트를 불러오는 중입니다.</p>
+          </div>
+          <div class="switch" aria-label="지도 범위">
+            <button id="near" aria-pressed="true">주변 지도</button
+            ><button id="all" aria-pressed="false">전체 지도</button>
+          </div>
+        </div>
+        <div id="stage" aria-label="노트 연결 지도">
+          <canvas
+            id="sky"
+            aria-label="전체 노트 지도. 점을 누르면 노트가 열립니다. 키보드로는 상단 검색과 아래 노트 목록을 이용하세요."
+            hidden
+          ></canvas>
+          <div id="neighborhood">
+            <svg id="wires" aria-hidden="true"></svg>
+            <div id="points"></div>
+          </div>
+          <div class="map-controls" id="global-controls" hidden>
+            <button id="zoom-out" aria-label="지도 축소">−</button
+            ><button id="reset" aria-label="지도 전체 맞춤">맞춤</button
+            ><button id="zoom-in" aria-label="지도 확대">＋</button>
+          </div>
+          <div id="pagination" hidden>
+            <button id="prev-neighbors" aria-label="이전 이웃">←</button
+            ><span id="slice"></span
+            ><button id="next-neighbors" aria-label="다음 이웃">→</button>
+          </div>
+        </div>
+        <footer class="map-foot">
+          <div class="legend">
+            <span><i class="idea"></i>생각</span
+            ><span><i class="question"></i>질문</span
+            ><span><i class="case"></i>사례</span
+            ><span><i class="source"></i>문헌·글</span>
+          </div>
+          <span id="guide"></span>
+        </footer>
+      </section>
+      <aside aria-label="선택한 노트" id="reader" tabindex="-1">
+        <div id="detail"></div>
+      </aside>
+    </main>
+    <noscript>노트 지도를 보려면 JavaScript를 켜 주세요.</noscript>
+  </body>
+</html>
