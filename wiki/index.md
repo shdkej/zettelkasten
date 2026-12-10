@@ -2,7 +2,7 @@
 
 질문에 바로 답하려면 종합 글에서 시작한다. 개별 판단을 다른 일에 쓰려면 카드의 고정 번호나 제목으로 찾는다.
 
-[shdkej-content 문헌 메모 126개](literature/shdkej-content/index.md)에서 글 한 편의 맥락과 원문 근거, 첨부 그림을 따라 읽을 수 있다.
+[shdkej-content 문헌 메모 126개](sources/index.md#personal)에서 글 한 편의 맥락과 원문 근거, 첨부 그림을 따라 읽을 수 있다.
 
 ## 여러 카드를 엮은 글
 

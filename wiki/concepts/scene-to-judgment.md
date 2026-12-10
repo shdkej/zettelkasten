@@ -33,4 +33,4 @@ Z-306 · 물건과 표현
 
 ## 인용한 자료의 문헌 메모
 
-- [검색으로 들어온 독자에게 어디부터 보여 줄까](../literature/shdkej-content/Communication/Blogging.md)
+- [검색으로 들어온 독자에게 어디부터 보여 줄까](../sources/personal-communication-blogging.md)

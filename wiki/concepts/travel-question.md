@@ -29,4 +29,4 @@ Z-206 · 생활과 관찰
 
 ## 인용한 자료의 문헌 메모
 
-- [여행지에서 눈에 들어온 불편을 질문으로 바꾸기](../literature/shdkej-content/Idea/Travel.md)
+- [여행지에서 눈에 들어온 불편을 질문으로 바꾸기](../sources/personal-idea-travel.md)

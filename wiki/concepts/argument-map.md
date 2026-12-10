@@ -26,6 +26,6 @@ Z-102 · 메모와 지식
 
 ## 인용한 자료의 문헌 메모
 
-- [있는지도 잊은 노트를 다시 만나는 방법](../literature/shdkej-content/blog/Note_Management.md)
-- [조금씩 고치는 일은 언제 방향을 잃을까](../literature/shdkej-content/Human/Evolve.md)
-- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../literature/shdkej-content/Idea/Journal.md)
+- [있는지도 잊은 노트를 다시 만나는 방법](../sources/personal-blog-note-management.md)
+- [조금씩 고치는 일은 언제 방향을 잃을까](../sources/personal-human-evolve.md)
+- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../sources/personal-idea-journal.md)

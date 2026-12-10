@@ -21,5 +21,5 @@ Z-606 · 소통과 협업
 
 ## 인용한 자료의 문헌 메모
 
-- [따라 배운 형식이 다음 사람에게 도움이 되려면](../literature/shdkej-content/Human/Standard.md)
-- [자료를 정리할 때 누구의 관점이 보이는가](../literature/shdkej-content/Integration/Exploration.md)
+- [따라 배운 형식이 다음 사람에게 도움이 되려면](../sources/personal-human-standard.md)
+- [자료를 정리할 때 누구의 관점이 보이는가](../sources/personal-integration-exploration.md)

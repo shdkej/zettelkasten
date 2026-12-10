@@ -14,7 +14,7 @@ ANCHOR = re.compile(r'<a id="([^"]+)"')
 CARD_ID = re.compile(r'^Z-(\d+) · ', re.MULTILINE)
 RANGE = re.compile(r'L(\d+)(?:-L(\d+))?$')
 PERSONAL = 'source/shdkej-content/'
-MEMOS = ROOT / 'wiki/literature/shdkej-content'
+SOURCES = ROOT / 'wiki/sources'
 
 
 def require(condition, problem):
@@ -53,8 +53,9 @@ def read_catalog():
 
 
 def check_literature(meta, records, documents, ids, targets, hits):
-    index = MEMOS / 'index.md'
+    index = SOURCES / 'index.md'
     expected = set()
+    images = set()
     by_blob = defaultdict(list)
     cards = {number: page for page, number in ids.items()}
     for path, row in records.items():
@@ -62,10 +63,12 @@ def check_literature(meta, records, documents, ids, targets, hits):
             continue
         require(row.get('memo'), 'Missing literature memo: '+path)
         memo = (ROOT / row['memo']).resolve()
-        require(memo.is_relative_to(MEMOS) and memo in documents and memo != index, path)
+        require(memo.parent == SOURCES and memo in documents, path)
         require(memo not in expected, 'Repeated literature memo: '+path)
         expected.add(memo)
         by_blob[row['blob']].append(memo)
+        if row['read'] in ('raster', 'vector'):
+            images.add(memo)
         doc = documents[memo]
         heading = doc.split('---\n', 2)
         require(len(heading) == 3 and heading[0] == '', 'Missing front matter: '+path)
@@ -73,11 +76,14 @@ def check_literature(meta, records, documents, ids, targets, hits):
         require(fields.get('type') == 'literature' and fields.get('source_id') == row['id']
                 and fields.get('source_blob') == row['blob'], 'Memo source identity: '+path)
         ledger = ROOT / row['page']
-        require(memo in targets[index] and index in targets[memo], 'Memo index links: '+path)
+        require(ledger in targets[index] and (index, 'personal') in hits[memo], 'Memo index links: '+path)
         require((ledger, row['id']) in hits[memo], 'Missing memo to ledger link: '+path)
         line = next(s for s in documents[ledger].splitlines() if f'id="{row["id"]}"' in s)
-        require(any((ledger.parent / unquote(urlsplit(url).path)).resolve() == memo
-                    for url in LINK.findall(line) if not urlsplit(url).scheme), 'Missing ledger to memo link: '+path)
+        first_link = LINK.search(line)
+        title = next(s[2:] for s in doc.splitlines() if s.startswith('# '))
+        require(first_link and first_link[0] == f'[{title}]({first_link[1]})'
+                and (ledger.parent / unquote(first_link[1])).resolve() == memo,
+                'Missing titled ledger to memo link: '+path)
         own_source = f'/{meta["origin"]}/blob/{meta["revision"]}/{path}'
         citations = [u.fragment for url in LINK.findall(doc) if (u := urlsplit(url)).netloc == 'github.com'
                      and unquote(u.path) == own_source]
@@ -87,14 +93,14 @@ def check_literature(meta, records, documents, ids, targets, hits):
         for number in row['cards']:
             card = cards[number]
             require(card in targets[memo] and memo in targets[card], 'Memo/card links: '+path)
-    require(expected == set(MEMOS.rglob('*.md')) - {index}, 'Unexpected or missing literature file')
+    personal_pages = {ROOT / row['page'] for path, row in records.items() if path.startswith(PERSONAL)}
+    require(expected == set(SOURCES.glob('personal-*.md')) - personal_pages, 'Unexpected or missing personal memo')
     for siblings in by_blob.values():
         for memo in siblings:
             require(set(siblings) - {memo} <= targets[memo], f'Missing duplicate file link: {memo}')
     for memo in expected:
-        is_image = memo.parent == MEMOS / 'img'
         for peer in targets[memo] & expected:
-            if is_image != (peer.parent == MEMOS / 'img'):
+            if (memo in images) != (peer in images):
                 require(memo in targets[peer], f'Missing image/text backlink: {memo} -> {peer}')
     return len(expected)
 

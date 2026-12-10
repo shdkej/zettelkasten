@@ -27,4 +27,4 @@ Z-601 · 소통과 협업
 
 ## 인용한 자료의 문헌 메모
 
-- [회의에 없었던 한 사람에게 맥락을 건네는 일](../literature/shdkej-content/Communication/Teamwork.md)
+- [회의에 없었던 한 사람에게 맥락을 건네는 일](../sources/personal-communication-teamwork.md)

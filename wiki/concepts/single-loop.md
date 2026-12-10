@@ -28,4 +28,4 @@ Z-409 · 기술과 운영
 
 ## 인용한 자료의 문헌 메모
 
-- [변경 범위를 줄이는 설계는 어디에서 막힐까](../literature/shdkej-content/Fundamental/Architecture.md)
+- [변경 범위를 줄이는 설계는 어디에서 막힐까](../sources/personal-fundamental-architecture.md)

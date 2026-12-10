@@ -27,4 +27,4 @@ Z-208 · 생활과 관찰
 
 ## 인용한 자료의 문헌 메모
 
-- [정리한 다음, 무엇을 다시 찾을 수 있을까](../literature/shdkej-content/Health/Cleaning.md)
+- [정리한 다음, 무엇을 다시 찾을 수 있을까](../sources/personal-health-cleaning.md)

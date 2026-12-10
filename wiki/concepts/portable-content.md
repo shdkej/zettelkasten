@@ -27,4 +27,4 @@ Z-405 · 기술과 운영
 
 ## 인용한 자료의 문헌 메모
 
-- [전자책을 샀는데 서점이 사라지면 무엇이 남을까](../literature/shdkej-content/blog/Digital_Content.md)
+- [전자책을 샀는데 서점이 사라지면 무엇이 남을까](../sources/personal-blog-digital-content.md)

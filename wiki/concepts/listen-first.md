@@ -30,5 +30,5 @@ Z-205 · 생활과 관찰
 
 ## 인용한 자료의 문헌 메모
 
-- [동의하지 않는 이야기를 어떻게 꺼낼까](../literature/shdkej-content/Communication/Talk.md)
-- [자료를 정리할 때 누구의 관점이 보이는가](../literature/shdkej-content/Integration/Exploration.md)
+- [동의하지 않는 이야기를 어떻게 꺼낼까](../sources/personal-communication-talk.md)
+- [자료를 정리할 때 누구의 관점이 보이는가](../sources/personal-integration-exploration.md)

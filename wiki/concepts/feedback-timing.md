@@ -28,4 +28,4 @@ Z-603 · 소통과 협업
 
 ## 인용한 자료의 문헌 메모
 
-- [피드백을 얼마나 빨리 주어야 할까](../literature/shdkej-content/Communication/Feedback.md)
+- [피드백을 얼마나 빨리 주어야 할까](../sources/personal-communication-feedback.md)

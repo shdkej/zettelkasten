@@ -29,4 +29,4 @@ Z-201 · 생활과 관찰
 
 ## 인용한 자료의 문헌 메모
 
-- [하루를 숫자로 남긴 뒤 다시 읽을 한 문장](../literature/shdkej-content/blog/Life_Tracking.md)
+- [하루를 숫자로 남긴 뒤 다시 읽을 한 문장](../sources/personal-blog-life-tracking.md)

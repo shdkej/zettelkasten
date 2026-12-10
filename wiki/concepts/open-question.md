@@ -27,5 +27,5 @@ Z-107 · 메모와 지식
 
 ## 인용한 자료의 문헌 메모
 
-- [베이스를 처음 잡았을 때 어느 손부터 연습할까](../literature/shdkej-content/Health/Music.md)
-- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../literature/shdkej-content/Idea/Journal.md)
+- [베이스를 처음 잡았을 때 어느 손부터 연습할까](../sources/personal-health-music.md)
+- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../sources/personal-idea-journal.md)

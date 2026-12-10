@@ -33,4 +33,4 @@ Z-508 · 제품과 고객
 
 ## 인용한 자료의 문헌 메모
 
-- [돈을 내는 사람과 다시 찾을 이유를 따로 묻기](../literature/shdkej-content/Deep%20Knowledge/Business.md)
+- [돈을 내는 사람과 다시 찾을 이유를 따로 묻기](../sources/personal-deep-knowledge-business.md)

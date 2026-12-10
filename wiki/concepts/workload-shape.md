@@ -28,5 +28,5 @@ Z-408 · 기술과 운영
 
 ## 인용한 자료의 문헌 메모
 
-- [10만 명이 접속했다는 말로는 알 수 없는 것](../literature/shdkej-content/blog/100k_concurrent_server.md)
-- [느린 응답을 발견하고 중요한 알림을 남기는 법](../literature/shdkej-content/Deep%20Knowledge/Monitoring.md)
+- [10만 명이 접속했다는 말로는 알 수 없는 것](../sources/personal-blog-100k-concurrent-server.md)
+- [느린 응답을 발견하고 중요한 알림을 남기는 법](../sources/personal-deep-knowledge-monitoring.md)

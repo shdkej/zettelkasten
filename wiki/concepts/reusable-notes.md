@@ -27,6 +27,6 @@ Z-101 · 메모와 지식
 
 ## 인용한 자료의 문헌 메모
 
-- [있는지도 잊은 노트를 다시 만나는 방법](../literature/shdkej-content/blog/Note_Management.md)
-- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../literature/shdkej-content/Idea/Journal.md)
-- [카드 여러 묶음을 따로 꺼낼 수 있는 서랍장](../literature/shdkej-content/img/zettel.png.md)
+- [있는지도 잊은 노트를 다시 만나는 방법](../sources/personal-blog-note-management.md)
+- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../sources/personal-idea-journal.md)
+- [카드 여러 묶음을 따로 꺼낼 수 있는 서랍장](../sources/personal-img-zettel.png.md)

@@ -31,5 +31,5 @@ Z-104 · 메모와 지식
 
 ## 인용한 자료의 문헌 메모
 
-- [처음 온 사람이 문서만으로 일을 이어 가려면](../literature/shdkej-content/Communication/Document.md)
-- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../literature/shdkej-content/Idea/Journal.md)
+- [처음 온 사람이 문서만으로 일을 이어 가려면](../sources/personal-communication-document.md)
+- [질문이 쌓인 노트에서 다시 쓸 생각을 찾는 법](../sources/personal-idea-journal.md)

@@ -26,4 +26,4 @@ Z-403 · 기술과 운영
 
 ## 인용한 자료의 문헌 메모
 
-- [막힌 일을 넘겨줄 때 어떤 시도까지 설명할까](../literature/shdkej-content/Integration/Work.md)
+- [막힌 일을 넘겨줄 때 어떤 시도까지 설명할까](../sources/personal-integration-work.md)

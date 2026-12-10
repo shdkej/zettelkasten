@@ -31,4 +31,4 @@ Infinity의 자동 실험 연구는 바꿀 수 있는 범위, 평가할 기준, 
 
 ## 인용한 자료의 문헌 메모
 
-- [피드백을 얼마나 빨리 주어야 할까](../literature/shdkej-content/Communication/Feedback.md)
+- [피드백을 얼마나 빨리 주어야 할까](../sources/personal-communication-feedback.md)

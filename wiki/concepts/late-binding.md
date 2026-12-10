@@ -31,5 +31,5 @@ Z-401 · 기술과 운영
 
 ## 인용한 자료의 문헌 메모
 
-- [맞는 렌치를 찾는 수고를 제품이 덜어 줄 수 있을까](../literature/shdkej-content/Deep%20Knowledge/Product.md)
-- [변경 범위를 줄이는 설계는 어디에서 막힐까](../literature/shdkej-content/Fundamental/Architecture.md)
+- [맞는 렌치를 찾는 수고를 제품이 덜어 줄 수 있을까](../sources/personal-deep-knowledge-product.md)
+- [변경 범위를 줄이는 설계는 어디에서 막힐까](../sources/personal-fundamental-architecture.md)

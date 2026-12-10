@@ -22,5 +22,5 @@ Z-407 · 기술과 운영
 
 ## 인용한 자료의 문헌 메모
 
-- [프로그램이 실행되고 질서 있게 끝나기까지](../literature/shdkej-content/Fundamental/Computer_Science.md)
-- [쌓인 기록을 다시 찾을 수 있는 구조](../literature/shdkej-content/Fundamental/Data.md)
+- [프로그램이 실행되고 질서 있게 끝나기까지](../sources/personal-fundamental-computer-science.md)
+- [쌓인 기록을 다시 찾을 수 있는 구조](../sources/personal-fundamental-data.md)

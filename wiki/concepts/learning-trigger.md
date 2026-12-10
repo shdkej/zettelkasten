@@ -24,4 +24,4 @@ Z-106 · 메모와 지식
 
 ## 인용한 자료의 문헌 메모
 
-- [컴퓨터를 켠 직후와 주간 회고에는 서로 다른 일을 두기](../literature/shdkej-content/Health/Routine.md)
+- [컴퓨터를 켠 직후와 주간 회고에는 서로 다른 일을 두기](../sources/personal-health-routine.md)

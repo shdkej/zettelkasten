@@ -27,4 +27,4 @@ Z-604 · 소통과 협업
 
 ## 인용한 자료의 문헌 메모
 
-- [전공서, 코드, 청소년용 고전은 누구에게 잘 읽힐까](../literature/shdkej-content/Human/Readability.md)
+- [전공서, 코드, 청소년용 고전은 누구에게 잘 읽힐까](../sources/personal-human-readability.md)
