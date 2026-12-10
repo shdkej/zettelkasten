@@ -615,3 +615,18 @@ h2 {
     scroll-margin-top: 80px;
   }
 }
+
+.result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.close-results {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  font-size: 12px;
+  padding: 8px 10px;
+  flex: none;
+}

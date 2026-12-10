@@ -54,6 +54,8 @@ function go(id, whole = false) {
 }
 function route() {
   if (!graph) return;
+  $("results").hidden = true;
+  if (document.activeElement === $("search")) $("search").blur();
   const params = new URLSearchParams(location.hash.slice(1));
   const id = params.get("note");
   selected = notes.get(id) || notes.get("Z-2340") || graph.notes[0];
@@ -473,7 +475,15 @@ function paintResults() {
   const info = matches.length
     ? fmt(matches.length) + "개 노트"
     : "검색 결과가 없습니다. 다른 단어나 카드 번호를 입력해 보세요.";
-  box.replaceChildren(create("div", "result-info", info));
+  const bar = create("div", "result-bar");
+  const close = create("button", "close-results", "닫기");
+  close.setAttribute("aria-label", "검색 결과 닫기");
+  close.onclick = () => {
+    $("search").focus({ preventScroll: true });
+    box.hidden = true;
+  };
+  bar.append(create("div", "result-info", info), close);
+  box.replaceChildren(bar);
   for (const n of matches.slice(0, limit)) {
     const b = create("button", "result", n.title);
     b.append(
@@ -493,14 +503,18 @@ function paintResults() {
   if (limit < matches.length) {
     const more = create("button", "all-results", "검색 결과 더 보기");
     more.onclick = () => {
+      const firstNew = limit;
       limit += 30;
       paintResults();
-      box.children[limit - 59]?.focus();
+      box.querySelectorAll(".result")[firstNew]?.focus();
     };
     box.append(more);
   }
 }
 $("search").onfocus = showResults;
+$("search").onclick = () => {
+  if ($("results").hidden) showResults();
+};
 $("search").oninput = showResults;
 $("search").onkeydown = (e) => {
   if (["ArrowDown", "Enter"].includes(e.key)) {
