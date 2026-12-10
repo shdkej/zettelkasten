@@ -1,6 +1,6 @@
 # 다섯 가지 노트 보기
 
-같은 노트 1,537개에서 찍은 화면이다. [인터랙티브 HTML 다운로드](https://github.com/shdkej/zettelkasten/releases/download/note-views-2026-12-10/note-atlas.html)를 열면 GitHub에서 받은 사본으로 검색하거나 보기를 바꿀 수 있다. [운영 지도](https://sam-pc.taile5637.ts.net:8444/)에서는 현재 배포본을 연다.
+[운영 웹](https://sam-pc.taile5637.ts.net:8444/)의 다섯 보기에서 같은 노트 1,537개를 탐색할 수 있다. 아래 화면은 현재 디자인으로 촬영했다. [인터랙티브 HTML 다운로드](https://github.com/shdkej/zettelkasten/releases/download/note-views-2026-12-10/note-atlas.html)를 열면 GitHub에서 받은 사본으로 검색하거나 보기를 바꿀 수 있다. 이 다운로드는 해당 릴리스 시점의 디자인을 담고 있다.
 
 ## 원문별 카드
 

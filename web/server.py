@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 
 FILES = {'/': ('index.html','text/html; charset=utf-8'), '/index.html': ('index.html','text/html; charset=utf-8'),
          '/views.js': ('views.js','text/javascript; charset=utf-8'), '/app.js': ('app.js','text/javascript; charset=utf-8'), '/style.css': ('style.css','text/css; charset=utf-8'),
+         '/fonts/PretendardVariable.woff2': ('fonts/PretendardVariable.woff2','font/woff2'),
+         '/fonts/OFL.txt': ('fonts/OFL.txt','text/plain; charset=utf-8'),
          '/graph.json': ('graph.json','application/json; charset=utf-8')}
 
 
@@ -35,7 +37,7 @@ class Reader(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'private, no-store')
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+        self.send_header('Content-Security-Policy', "default-src 'none'; script-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
         self.end_headers()
         if send_body:
             self.wfile.write(body)

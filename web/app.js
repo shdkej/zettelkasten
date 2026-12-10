@@ -1,10 +1,15 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const colors = {
-  idea: "#86abc3",
-  question: "#c4a65c",
-  case: "#c2846d",
-  source: "#8fae99",
+const style = getComputedStyle(document.documentElement);
+const token = (name) => style.getPropertyValue("--" + name).trim();
+const graphInk = {
+  ink: token("ink"),
+  secondary: token("ink-secondary"),
+  muted: token("ink-muted"),
+  canvas: token("canvas"),
+  line: token("line-soft"),
+  sky: token("accent-sky"),
+  labelFont: "600 12px " + token("sans"),
 };
 const fmt = (n) => n.toLocaleString("ko-KR");
 const bucket = (n) =>
@@ -208,7 +213,9 @@ function nearMap() {
     markerHeight: 7,
     orient: "auto-start-reverse",
   });
-  arrow.append(svg("path", { d: "M0,0 L8,4 L0,8 Z", fill: "#65766b" }));
+  arrow.append(
+    svg("path", { d: "M0,0 L8,4 L0,8 Z", fill: "var(--ink-secondary)" }),
+  );
   defs.append(arrow);
   wires.append(defs);
   const boxes = new Map();
@@ -272,7 +279,14 @@ function nearMap() {
     }
     const [x1, y1] = end(a, 1),
       [x2, y2] = end(b, -1);
-    const attr = { x1, y1, x2, y2, stroke: "#83968a", "stroke-width": 1.6 };
+    const attr = {
+      x1,
+      y1,
+      x2,
+      y2,
+      stroke: "var(--ink-muted)",
+      "stroke-width": 1.6,
+    };
     if (edges.some((e) => e[0] === selected.id))
       attr["marker-end"] = "url(#tip)";
     if (edges.some((e) => e[1] === selected.id))
@@ -324,55 +338,71 @@ function drawAll() {
     context.lineTo(...xy(b));
   }
   for (const [a, b] of graph.edges) segment(notes.get(a), notes.get(b));
-  context.strokeStyle = "rgba(65,81,73,.14)";
+  context.strokeStyle = graphInk.line;
   context.stroke();
   context.beginPath();
-  for (const { n } of peersOf(focus.id)) segment(focus, n);
-  context.strokeStyle = "#475b50";
+  const peers = new Set(peersOf(focus.id).map(({ n }) => n.id));
+  for (const id of peers) segment(focus, notes.get(id));
+  context.strokeStyle = graphInk.secondary;
   context.lineWidth = 1.35;
   context.stroke();
   for (const n of graph.notes) {
     const [x, y] = xy(n);
     if (x < -10 || y < -10 || x > w + 10 || y > h + 10) continue;
+    const kind = bucket(n);
+    const radius =
+      Math.min(5, Math.max(1.8, s * 2.2)) + (kind === "source" ? 1 : 0);
+    const ink = peers.has(n.id) ? graphInk.ink : graphInk.muted;
     context.beginPath();
-    context.arc(
-      x,
-      y,
-      Math.min(5, Math.max(1.7, s * 2.2)) + (n.type === "문헌" ? 1.1 : 0),
-      0,
-      Math.PI * 2,
-    );
-    context.fillStyle = colors[bucket(n)];
+    if (kind === "case") {
+      context.rect(x - radius, y - radius, radius * 2, radius * 2);
+    } else if (kind === "question") {
+      context.moveTo(x, y - radius * 1.25);
+      context.lineTo(x + radius * 1.25, y);
+      context.lineTo(x, y + radius * 1.25);
+      context.lineTo(x - radius * 1.25, y);
+      context.closePath();
+    } else {
+      context.arc(x, y, radius, 0, 2 * Math.PI);
+    }
+    context.fillStyle = kind === "source" ? graphInk.canvas : ink;
     context.fill();
+    if (kind === "source") {
+      context.lineWidth = 1.15;
+      context.strokeStyle = ink;
+      context.stroke();
+    }
   }
   if (view.zoom < 2) {
-    context.font = "600 12px system-ui,sans-serif";
+    context.font = graphInk.labelFont;
     context.textAlign = "center";
     context.lineWidth = 3.5;
     for (const [label, x, y] of graph.regions) {
-      context.strokeStyle = "#f7f8f5";
+      context.strokeStyle = graphInk.canvas;
       context.strokeText(label, ox + x * s, oy + y * s);
-      context.fillStyle = "#435248";
+      context.fillStyle = graphInk.ink;
       context.fillText(label, ox + x * s, oy + y * s);
     }
   }
   const [x, y] = xy(focus);
   context.beginPath();
   context.arc(x, y, 7, 0, 2 * Math.PI);
-  context.strokeStyle = "#243b2b";
+  context.fillStyle = graphInk.sky;
+  context.fill();
+  context.strokeStyle = graphInk.ink;
   context.lineWidth = 2;
   context.stroke();
   const text =
     focus.title.length > 25 ? focus.title.slice(0, 25) + "…" : focus.title;
-  context.font = "600 12px system-ui,sans-serif";
+  context.font = graphInk.labelFont;
   context.textAlign = "left";
   const width = context.measureText(text).width + 14;
   const lx = Math.max(3, Math.min(w - width - 3, x + 10)),
     ly = Math.max(23, Math.min(h - 4, y - 5));
   if (x >= 0 && x <= w && y >= 0 && y <= h) {
-    context.fillStyle = "#25352b";
+    context.fillStyle = graphInk.ink;
     context.fillRect(lx, ly - 18, width, 23);
-    context.fillStyle = "#fff";
+    context.fillStyle = graphInk.canvas;
     context.fillText(text, lx + 7, ly - 2);
   }
 }
@@ -623,6 +653,7 @@ async function load() {
   $("totals").textContent =
     "노트 " + fmt(notes.size) + "개 · 연결 " + fmt(graph.edges.length) + "개";
   route();
+  document.fonts.ready.then(renderMap);
 }
 load().catch(() => {
   const retry = create("button", "", "다시 열기");

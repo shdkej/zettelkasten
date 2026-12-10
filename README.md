@@ -4,13 +4,9 @@
 
 ## 노트 지도
 
-[GitHub에서 다섯 화면 비교](web/gallery.md) · [오프라인 HTML 다운로드](https://github.com/shdkej/zettelkasten/releases/download/note-views-2026-12-10/note-atlas.html)
-
-원문별 카드 수, 주제와 카드 유형의 분포, 두 노트 사이 최단 경로를 탐색할 수 있다. 내려받은 HTML은 Tailscale 없이 브라우저에서 연다.
-
 [웹에서 노트 지도 열기](https://sam-pc.taile5637.ts.net:8444/) · [노트 관리 카드에서 시작하기](https://sam-pc.taile5637.ts.net:8444/#note=Z-2340)
 
-본인 계정으로 Tailscale에 연결한 기기에서 연다. **주변 지도**에서 화살표로 연결된 노트를 고르면 본문과 연결 이유를 볼 수 있다. **전체 지도**에서 점을 누르거나 상단에서 제목·본문·카드 번호를 검색한다. 출처 문헌은 점선으로 이어진다. [웹 배포와 검증](web/README.md)
+본인 계정으로 Tailscale에 연결한 기기에서 연다. 상단에서 주변 지도, 전체 지도, 원문별 카드, 주제별 분포, 연결 경로를 고른다. 제목·본문·카드 번호로 검색할 수 있다. [다섯 화면 미리보기](web/gallery.md) · [웹 배포와 검증](web/README.md)
 
 ## 어디서 읽을까
 

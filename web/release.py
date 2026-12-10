@@ -65,7 +65,7 @@ def verify_live(release, address):
         time.sleep(.35)
     else:
         raise RuntimeError('Anonymous origin access must be denied.')
-    for name in ('index.html','graph.json','views.js','app.js','style.css'):
+    for name in ('index.html','graph.json','views.js','app.js','style.css','fonts/PretendardVariable.woff2','fonts/OFL.txt'):
         data = run(CURL,'-fsS','--max-time','15',address+'/'+name)
         if hashlib.sha256(data).digest() != hashlib.sha256((release/'dist'/name).read_bytes()).digest():
             raise RuntimeError('Live asset mismatch: '+name)

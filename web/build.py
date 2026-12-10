@@ -2,6 +2,7 @@
 from layout import overview
 
 import argparse
+import base64
 import json
 import posixpath
 import re
@@ -112,6 +113,7 @@ def build(output, revision):
     (output/'graph.json').write_text(json.dumps(graph, ensure_ascii=False, separators=(',', ':')))
     for name in ('index.html', 'style.css', 'views.js', 'app.js'):
         shutil.copyfile(root/'web'/name, output/name)
+    shutil.copytree(root/'web/fonts', output/'fonts', dirs_exist_ok=True)
     print(f"{len(graph['notes']):,} notes, {len(graph['edges']):,} directed links")
 
 
@@ -121,7 +123,11 @@ def offline_html(dist, target):
     sheet = '<link rel="stylesheet" href="./style.css" />'
     if sheet not in html:
         raise ValueError('Stylesheet entry point not found')
-    html = html.replace(sheet, '<style>'+ (dist/'style.css').read_text() +'</style>')
+    css = (dist/'style.css').read_text()
+    font = base64.b64encode((dist/'fonts/PretendardVariable.woff2').read_bytes()).decode('ascii')
+    css = css.replace('./fonts/PretendardVariable.woff2', 'data:font/woff2;base64,'+font)
+    license_text = (dist/'fonts/OFL.txt').read_text()
+    html = html.replace(sheet, '<style>/* '+license_text+' */\n'+css+'</style>')
     # Use data, not executable JS, for note text. A literal '<' can close an HTML script element.
     graph = (dist/'graph.json').read_text().replace('<', r'\u003c')
     parts = ['<script type="application/json" id="embedded-graph">'+graph+'</script>']
