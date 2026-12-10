@@ -135,7 +135,13 @@ function renderDetail() {
   panel.replaceChildren(meta, create("h2", "", node.title));
   for (const paragraph of node.body) panel.append(create("p", "", paragraph));
   const actions = create("div", "reader-actions");
-  actions.append(external("GitHub에서 읽기 ↗", github(node.path), "link-out"));
+  if (graph.notePages) {
+    const full = create("a", "link-out", "노트 전문 읽기");
+    full.href = "./notes/" + encodeURIComponent(node.id) + ".html";
+    actions.append(full);
+  } else {
+    actions.append(external("GitHub에서 읽기 ↗", github(node.path), "link-out"));
+  }
   const mapLink = create("button", "back-map", "지도에서 보기 ↑");
   mapLink.onclick = () => {
     go(node.id);
@@ -166,7 +172,8 @@ function renderDetail() {
     panel.append(create("p", "", "기록된 연결이 없습니다."));
   if (node.refs.length) {
     const refs = create("details", "detail-section refs");
-    refs.append(create("summary", "", "원문 위치  ·  " + node.refs.length));
+    const access = graph.notePages ? " · 저장소 권한 필요" : "";
+    refs.append(create("summary", "", "원문 위치  ·  " + node.refs.length + access));
     for (const [label, url] of node.refs) refs.append(external(label, url));
     panel.append(refs);
   }

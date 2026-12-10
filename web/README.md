@@ -2,7 +2,9 @@
 
 노트 정본은 이 비공개 저장소의 wiki와 catalog다. 개념 카드와 문헌 메모, 종합·탐구·비교 글을 읽고 편집된 링크의 방향과 설명을 추출한다. 개념 카드의 역링크는 출발 카드의 연결에서 계산한다. 출처 연결은 출처 대장의 cards를 따른다. 전체 지도는 출처 주제에 따라 초기 위치를 잡고 실제 링크가 이어진 점을 당겨 배치한다. 두 점 사이 거리는 탐색을 위한 근사치다. 같은 방향의 같은 종류 연결은 한 번만 센다.
 
-운영 주소는 [노트 지도](https://sam-pc.taile5637.ts.net:8444/)다. Space의 Tailscale Serve가 전용 HTTPS 포트를 WSL의 127.0.0.1:19247로 전달한다. 이 호스트의 사용자가 소유한 Tailscale 기기만 노트와 검색 데이터를 받을 수 있다. Windows Tailscale 프록시가 제공하는 로그인 이름을 서버에서 대조한다. 기기 소유자 값은 배포 호스트에만 보관한다. 방문자 데이터나 원문을 외부 서비스에 보내지 않는다.
+공개 주소는 [제텔카스텐 노트 지도](https://shdkej.com/zettelkasten-pages/)다. [공개 배포 저장소](https://github.com/shdkej/zettelkasten-pages)의 main 루트를 GitHub Pages가 제공한다. 노트 지도에 실린 모든 카드와 문헌 메모의 전문은 로그인 없이 읽을 수 있다. 별도 권한이 필요한 원자료는 링크에 표시한다.
+
+[개인 기기용 사본](https://sam-pc.taile5637.ts.net:8444/)은 Windows Tailscale Serve에서 WSL 서비스로 연결한다. 이 주소의 서버는 접속 기기 소유자를 확인한다.
 
 ## 화면 디자인
 
@@ -14,7 +16,7 @@
 
 내려받는 HTML에는 해당 비공개 리비전의 카드와 검색 데이터가 함께 들어 있다. 저장소의 비공개 릴리스에 올리고, 파일을 열어 네트워크 없이 작동하는지 확인한다. 링크를 눌러 여는 GitHub 원문에는 별도 네트워크 연결과 해당 저장소 권한이 필요하다.
 
-## 배포 순서
+## 공통 검사
 
 저장소 루트에서 다음 명령으로 검사한다. 로컬 미리보기가 필요하면 web/build.py에 임시 출력 폴더와 --revision을 지정하고 그 폴더를 loopback에서 연다.
 
@@ -25,7 +27,27 @@ node --test web/test_views.cjs
 python3 scripts/check.py --source ../knowledge-lab
 ```
 
-최초 설치에서는 Windows Tailscale Serve의 8444 포트가 비어 있고 Funnel이 비활성인지 먼저 확인한 뒤 해당 포트의 루트만 127.0.0.1:19247로 연결한다. 공유 정적 사이트의 AWS 업로드 경로는 사용하지 않는다. Space 저장소에는 서비스 종류와 배포 방식만 기록한다. 노트와 빌드한 JSON은 비공개 작업 공간에 둔다.
+## GitHub Pages 게시
+
+공개판 전문 렌더링에는 Python의 `markdown-it-py` 3.x가 필요하다. 비어 있는 임시 폴더에 이 저장소의 원격 main 리비전으로 빌드한다. 아래 예시의 배포본은 `../zettelkasten-pages`에 체크아웃한다.
+
+```sh
+git pull --ff-only
+rev=$(git rev-parse HEAD)
+stage=$(mktemp -d)
+git archive "$rev" wiki catalog web | tar -x -C "$stage"
+python3 -B "$stage/web/build.py" "$stage/site" --revision "$rev" --pages
+git -C ../zettelkasten-pages pull --ff-only
+test "$(git -C ../zettelkasten-pages remote get-url origin)" = https://github.com/shdkej/zettelkasten-pages.git &&
+  rsync -a --delete --exclude=/.git --exclude=/README.md "$stage/site/" ../zettelkasten-pages/
+git -C ../zettelkasten-pages status --short
+```
+
+빌드한 파일과 공개 저장소 README만 커밋해 main에 푸시한다. Pages 설정은 main 브랜치의 루트(/)다. GitHub 배포가 끝나면 공개 HTTPS에서 graph.json의 revision과 노트·연결 수를 대조하고, 검색·다섯 보기·전문 읽기·지도 복귀와 서체 응답을 확인한다. 이전 버전으로 돌릴 때는 공개 저장소에서 해당 배포 커밋을 revert하고 같은 방법으로 검증한다.
+
+## 개인 기기용 사본 배포
+
+최초 설치에서는 Windows Tailscale Serve의 8444 포트가 비어 있고 Funnel이 비활성인지 먼저 확인한 뒤 해당 포트의 루트만 127.0.0.1:19247로 연결한다. 공유 정적 사이트의 AWS 업로드 경로는 사용하지 않는다. Space 저장소에는 서비스 종류와 배포 방식만 기록한다. 기기 소유자 설정은 해당 운영 호스트에 둔다.
 
 ```sh
 python3 web/release.py "$(git rev-parse HEAD)"

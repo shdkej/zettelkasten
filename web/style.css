@@ -1112,3 +1112,38 @@ input {
 .journey-card strong {
   text-wrap: balance;
 }
+
+.note-article {
+  display: block;
+  width: min(100%, 46rem);
+  height: auto;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) 20px;
+  line-height: 1.8;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.note-article nav {
+  font-size: 14px;
+}
+.note-article h1, .note-article h2 {
+  line-height: 1.35;
+  margin: 1.5em 0 .5em;
+}
+.note-article h1 {
+  font-size: clamp(26px, 4vw, 38px);
+}
+.note-article h2 {
+  font-size: 22px;
+}
+.note-article p, .note-article li {
+  color: var(--ink-secondary);
+}
+.note-article img {
+  max-width: 100%;
+  height: auto;
+}
+.note-article pre, .note-article table {
+  display: block;
+  overflow-x: auto;
+}

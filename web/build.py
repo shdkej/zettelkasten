@@ -104,12 +104,17 @@ def build_graph(root):
     return {'notes': list(notes.values()), 'edges': [[*edge, reason] for edge, reason in edges.items()]}
 
 
-def build(output, revision):
+def build(output, revision, *, pages=False):
     root = Path(__file__).resolve().parents[1]
     output.mkdir(parents=True, exist_ok=True)
     graph = build_graph(root)
     graph['revision'] = revision
     graph['regions'] = overview(graph)
+    if pages:
+        from public_notes import write_note_pages
+        write_note_pages(root, output, graph)
+        graph['notePages'] = True
+        (output/'.nojekyll').touch()
     (output/'graph.json').write_text(json.dumps(graph, ensure_ascii=False, separators=(',', ':')))
     for name in ('index.html', 'style.css', 'views.js', 'app.js'):
         shutil.copyfile(root/'web'/name, output/name)
@@ -148,8 +153,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--revision', required=True)
+    parser.add_argument('--pages', action='store_true', help='Include public full-text pages for the notes shown on the map')
     parser.add_argument('--offline-html', type=Path, help='Also write the private single-file reader here')
     args = parser.parse_args()
-    build(args.output, args.revision)
+    if args.pages and args.offline_html:
+        parser.error('Choose either the hosted Pages edition or the single offline file')
+    build(args.output, args.revision, pages=args.pages)
     if args.offline_html:
         offline_html(args.output,args.offline_html)

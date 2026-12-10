@@ -4,9 +4,9 @@
 
 ## 노트 지도
 
-[웹에서 노트 지도 열기](https://sam-pc.taile5637.ts.net:8444/) · [노트 관리 카드에서 시작하기](https://sam-pc.taile5637.ts.net:8444/#note=Z-2340)
+[웹에서 노트 지도 열기](https://shdkej.com/zettelkasten-pages/) · [노트 관리 카드에서 시작하기](https://shdkej.com/zettelkasten-pages/#note=Z-2340)
 
-본인 계정으로 Tailscale에 연결한 기기에서 연다. 상단에서 주변 지도, 전체 지도, 원문별 카드, 주제별 분포, 연결 경로를 고른다. 제목·본문·카드 번호로 검색할 수 있다. [다섯 화면 미리보기](web/gallery.md) · [웹 배포와 검증](web/README.md)
+누구나 로그인 없이 탐색할 수 있다. 상단에서 주변 지도, 전체 지도, 원문별 카드, 주제별 분포, 연결 경로를 고른다. 제목·본문·카드 번호로 검색하고 선택한 노트의 전문을 읽을 수 있다. [다섯 화면 미리보기](web/gallery.md) · [웹 배포와 검증](web/README.md)
 
 ## 어디서 읽을까
 
