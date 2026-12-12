@@ -1,6 +1,7 @@
 "use strict";
 
 const cardKinds = ["판단", "질문", "사례", "개념"];
+const kindKey = { 판단: "idea", 질문: "question", 사례: "case", 개념: "concept" };
 const folderNames = {
   Idea: "아이디어",
   Integration: "일과 도구",
@@ -96,7 +97,7 @@ function sourceView(host) {
   const { sources } = distribution;
   const heading = subheading(
     "어느 원문에서 카드가 많이 나왔을까?",
-    "막대는 각 문헌을 인용한 카드 수입니다. 같은 카드가 여러 문헌을 인용할 수 있습니다. 문헌을 눌러 카드를 보세요.",
+    "막대는 각 문헌을 인용한 카드 수와 유형 비율입니다. 같은 카드가 여러 문헌을 인용할 수 있습니다. 문헌을 눌러 카드를 보세요.",
   );
   const label = create("label", "lens-filter", "문헌 찾기");
   const input = create("input");
@@ -109,28 +110,58 @@ function sourceView(host) {
   count.setAttribute("role", "status");
   const tools = create("div", "lens-tools");
   tools.append(label, count);
-  host.append(heading, tools, rows);
+  const legend = create("div", "source-legend");
+  legend.setAttribute("aria-hidden", "true");
+  for (const k of cardKinds) {
+    const item = create("span");
+    item.append(create("i", kindKey[k]), document.createTextNode(k));
+    legend.append(item);
+  }
+  host.append(heading, tools, legend, rows);
   function update() {
     const query = input.value.toLocaleLowerCase().trim();
     sourceFilter = input.value;
-    const visible = sources.filter(({ note: n }) =>
-      (n.title + " " + n.group).toLocaleLowerCase().includes(query),
+    const visible = sources.filter(({ note: n, topic }) =>
+      (n.title + " " + n.group + " " + (folderNames[topic] || ""))
+        .toLocaleLowerCase()
+        .includes(query),
     );
     count.textContent = fmt(visible.length) + "개 문헌";
     rows.replaceChildren();
-    for (const { note, ids } of visible) {
+    const maxCount = Math.max(1, sources[0].ids.size);
+    for (const { note, topic, ids } of visible) {
       const b = create("button", "source-row");
       b.setAttribute("aria-pressed", String(selected.id === note.id));
       const heading = create("span", "source-name");
+      const folder = folderNames[topic] || topic;
       heading.append(
         create("strong", "", note.title),
-        create("small", "", note.group),
+        create("small", "", folder + " · " + note.group),
       );
-      const track = create("span", "bar-track"),
-        fill = create("span", "bar-fill");
-      fill.style.width =
-        (100 * ids.size) / Math.max(1, sources[0].ids.size) + "%";
-      track.append(fill);
+      const track = create("span", "bar-track");
+      const byKind = new Map(cardKinds.map((k) => [k, 0]));
+      for (const id of ids) {
+        const t = notes.get(id)?.type;
+        if (byKind.has(t)) byKind.set(t, byKind.get(t) + 1);
+      }
+      if (ids.size) {
+        const stack = create("span", "bar-stack");
+        stack.style.width = (100 * ids.size) / maxCount + "%";
+        for (const k of cardKinds) {
+          const n = byKind.get(k);
+          if (!n) continue;
+          const seg = create("span", "bar-seg");
+          seg.dataset.kind = kindKey[k];
+          seg.style.flexGrow = String(n);
+          stack.append(seg);
+        }
+        track.append(stack);
+      }
+      const breakdown = cardKinds
+        .filter((k) => byKind.get(k))
+        .map((k) => k + " " + byKind.get(k))
+        .join(" · ");
+      if (breakdown) track.title = breakdown;
       b.append(heading, track, create("span", "count", ids.size + "장"));
       b.onclick = () => readFromView(note.id);
       rows.append(b);
@@ -155,9 +186,15 @@ function topicView(host, params) {
   const table = create("table", "topic-table"),
     head = table.createTHead().insertRow(),
     body = table.createTBody();
-  for (const title of ["원문 주제", ...cardKinds]) {
-    const th = create("th", "", title);
+  const topicHead = create("th", "", "원문 주제");
+  topicHead.scope = "col";
+  head.append(topicHead);
+  for (const title of cardKinds) {
+    const th = create("th");
     th.scope = "col";
+    const span = create("span", "col-head");
+    span.append(create("i", kindKey[title]), document.createTextNode(title));
+    th.append(span);
     head.append(th);
   }
   const counts = [...topics]
@@ -181,6 +218,7 @@ function topicView(host, params) {
         b = create("button", "heat-cell", String(v));
       const level = v ? Math.ceil(6 * Math.sqrt(v / max)) : 0;
       b.dataset.level = level;
+      b.dataset.kind = kindKey[k];
       b.setAttribute(
         "aria-label",
         (folderNames[key] || key) + " " + k + " " + v + "장",
@@ -207,13 +245,14 @@ function topicView(host, params) {
   const ids = topics.get(topic)?.get(kind);
   if (!ids) return;
   const list = create("section", "cell-list");
-  list.append(
-    create(
-      "h3",
-      "",
+  const listHead = create("h3");
+  listHead.append(
+    create("i", kindKey[kind]),
+    document.createTextNode(
       (folderNames[topic] || topic) + " · " + kind + " " + fmt(ids.size) + "장",
     ),
   );
+  list.append(listHead);
   if (!ids.size)
     list.append(create("p", "lens-empty", "이 칸에 해당하는 카드가 없습니다."));
   const back = create("button", "matrix-back", "분포표로 돌아가기 ↑");
@@ -353,10 +392,14 @@ function pathView(host, params) {
     const n = notes.get(ids[i]),
       stop = create("li", "journey-stop");
     const b = create("button", "journey-card");
-    const meta = create(
-      "span",
-      "journey-meta",
-      n.type + (n.id.startsWith("Z-") ? " · " + n.id : ""),
+    const kind = bucket(n);
+    b.dataset.kind = kind;
+    const meta = create("span", "journey-meta");
+    meta.append(
+      create("i", kind),
+      document.createTextNode(
+        n.type + (n.id.startsWith("Z-") ? " · " + n.id : ""),
+      ),
     );
     b.append(meta, create("strong", "", n.title));
     b.setAttribute("aria-pressed", String(n.id === selected.id));

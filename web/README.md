@@ -8,7 +8,7 @@
 
 ## 화면 디자인
 
-다섯 보기 모두 [Sam Samuel 디자인 시스템](https://github.com/shdkej/prompt-archive/blob/main/DESIGN_SYSTEM.md)의 라이트 팔레트를 쓴다. 흰 바탕에 검정과 중성 회색으로 정보를 읽고, Sky와 Butter는 선택된 노트와 경로 양 끝의 작은 표식에만 사용한다. 카드 유형은 원·마름모·사각형·빈 원으로 구별한다. SVG와 Canvas도 화면의 공통 색상 토큰을 따른다. Pretendard Variable은 같은 서버에서 제공하며 오프라인 파일에는 서체와 라이선스를 함께 넣는다.
+다섯 보기 모두 [Sam Samuel 디자인 시스템](https://github.com/shdkej/prompt-archive/blob/main/DESIGN_SYSTEM.md)의 라이트 바탕과 흑백 타이포그래피를 기본으로 두고, 지도·카드·원문별 카드·주제별 분포에는 노트 유형별 시맨틱 색상을 적용한다. 생각·판단은 스카이 블루, 질문은 버터 오커, 사례는 테라코타, 문헌·글은 세이지 그린, 개념은 슬레이트 인디고로 구분하며 원·마름모·사각형·빈 원 형태를 함께 유지한다. 원문별 카드는 문헌당 카드 유형 비율을 누적 막대로, 주제별 분포는 열별 카드 유형 색 계열의 6단계 농도 히트맵으로 표현한다. SVG와 Canvas도 `style.css` `:root`의 공통 색상 토큰을 따른다. Pretendard Variable은 같은 서버에서 제공하며 오프라인 파일에는 서체와 라이선스를 함께 넣는다.
 
 ## 보기와 다운로드
 

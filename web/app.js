@@ -9,6 +9,13 @@ const graphInk = {
   canvas: token("canvas"),
   line: token("line-soft"),
   sky: token("accent-sky"),
+  sourceSoft: token("type-source-soft"),
+  types: {
+    idea: token("type-idea"),
+    question: token("type-question"),
+    case: token("type-case"),
+    source: token("type-source"),
+  },
   labelFont: "600 12px " + token("sans"),
 };
 const fmt = (n) => n.toLocaleString("ko-KR");
@@ -116,7 +123,9 @@ function connectionList(title, list) {
   for (const edge of list) {
     const peer = other(edge, selected.id);
     const b = create("button", "related");
-    b.append(create("span", "", peer.title));
+    const head = create("span", "related-head");
+    head.append(create("i", bucket(peer)), create("span", "", peer.title));
+    b.append(head);
     b.append(create("small", "", edge[3] || edge[2]));
     b.onclick = () => go(peer.id);
     block.append(b);
@@ -126,12 +135,12 @@ function connectionList(title, list) {
 function renderDetail() {
   const node = selected;
   const panel = $("detail");
+  const kind = node.type === "개념" ? "concept" : bucket(node);
   const meta = create("div", "tag");
-  meta.append(
-    create("i", bucket(node)),
-    create("span", "", node.type),
-    create("code", "", node.id.startsWith("Z-") ? node.id : ""),
-  );
+  const pill = create("span", "type-pill");
+  pill.dataset.kind = kind;
+  pill.append(create("i", kind), create("span", "", node.type));
+  meta.append(pill, create("code", "", node.id.startsWith("Z-") ? node.id : ""));
   panel.replaceChildren(meta, create("h2", "", node.title));
   for (const paragraph of node.body) panel.append(create("p", "", paragraph));
   const actions = create("div", "reader-actions");
@@ -212,23 +221,29 @@ function nearMap() {
   group.replaceChildren();
   wires.replaceChildren();
   const defs = svg("defs", {});
-  const arrow = svg("marker", {
-    id: "tip",
-    viewBox: "0 0 8 8",
-    refX: 7,
-    refY: 4,
-    markerWidth: 7,
-    markerHeight: 7,
-    orient: "auto-start-reverse",
-  });
-  arrow.append(
-    svg("path", { d: "M0,0 L8,4 L0,8 Z", fill: "var(--ink-secondary)" }),
+  function arrowMarker(id, fill) {
+    const marker = svg("marker", {
+      id,
+      viewBox: "0 0 8 8",
+      refX: 7,
+      refY: 4,
+      markerWidth: 7,
+      markerHeight: 7,
+      orient: "auto-start-reverse",
+    });
+    marker.append(svg("path", { d: "M0,0 L8,4 L0,8 Z", fill }));
+    return marker;
+  }
+  defs.append(
+    arrowMarker("tip", "var(--ink-secondary)"),
+    arrowMarker("tip-source", "var(--type-source)"),
   );
-  defs.append(arrow);
   wires.append(defs);
   const boxes = new Map();
   function point(n, x, y, center) {
+    const kind = bucket(n);
     const el = create("button", "node" + (center ? " center" : ""));
+    el.dataset.kind = kind;
     el.style.left = x + "px";
     el.style.top = y + "px";
     el.style.setProperty(
@@ -240,7 +255,7 @@ function nearMap() {
     );
     const cap = create("span", "caption");
     cap.append(
-      create("i", bucket(n)),
+      create("i", kind),
       document.createTextNode(
         (center ? "선택 · " : "") + (n.id.startsWith("Z-") ? n.id : n.type),
       ),
@@ -287,19 +302,19 @@ function nearMap() {
     }
     const [x1, y1] = end(a, 1),
       [x2, y2] = end(b, -1);
+    const isSource = edges.every((e) => e[2] === "출처");
+    const marker = isSource ? "url(#tip-source)" : "url(#tip)";
     const attr = {
       x1,
       y1,
       x2,
       y2,
-      stroke: "var(--ink-muted)",
+      stroke: isSource ? "var(--type-source)" : "var(--ink-muted)",
       "stroke-width": 1.6,
     };
-    if (edges.some((e) => e[0] === selected.id))
-      attr["marker-end"] = "url(#tip)";
-    if (edges.some((e) => e[1] === selected.id))
-      attr["marker-start"] = "url(#tip)";
-    if (edges.every((e) => e[2] === "출처")) attr["stroke-dasharray"] = "4 4";
+    if (edges.some((e) => e[0] === selected.id)) attr["marker-end"] = marker;
+    if (edges.some((e) => e[1] === selected.id)) attr["marker-start"] = marker;
+    if (isSource) attr["stroke-dasharray"] = "4 4";
     wires.append(svg("line", attr));
   }
   $("pagination").hidden = pages === 1;
@@ -354,13 +369,16 @@ function drawAll() {
   context.strokeStyle = graphInk.secondary;
   context.lineWidth = 1.35;
   context.stroke();
-  for (const n of graph.notes) {
+  function drawPoint(n, highlighted) {
     const [x, y] = xy(n);
-    if (x < -10 || y < -10 || x > w + 10 || y > h + 10) continue;
+    if (x < -10 || y < -10 || x > w + 10 || y > h + 10) return;
     const kind = bucket(n);
     const radius =
-      Math.min(5, Math.max(1.8, s * 2.2)) + (kind === "source" ? 1 : 0);
-    const ink = peers.has(n.id) ? graphInk.ink : graphInk.muted;
+      Math.min(5, Math.max(2, s * 2.25)) +
+      (kind === "source" ? 1 : 0) +
+      (highlighted ? 0.9 : 0);
+    const tone = graphInk.types[kind] || graphInk.muted;
+    context.globalAlpha = highlighted ? 1 : 0.78;
     context.beginPath();
     if (kind === "case") {
       context.rect(x - radius, y - radius, radius * 2, radius * 2);
@@ -373,14 +391,26 @@ function drawAll() {
     } else {
       context.arc(x, y, radius, 0, 2 * Math.PI);
     }
-    context.fillStyle = kind === "source" ? graphInk.canvas : ink;
+    context.fillStyle = kind === "source" ? graphInk.sourceSoft : tone;
     context.fill();
     if (kind === "source") {
-      context.lineWidth = 1.15;
-      context.strokeStyle = ink;
+      context.lineWidth = highlighted ? 1.8 : 1.35;
+      context.strokeStyle = highlighted ? graphInk.ink : tone;
+      context.stroke();
+    } else if (highlighted) {
+      context.lineWidth = 1.4;
+      context.strokeStyle = graphInk.ink;
       context.stroke();
     }
   }
+  for (const n of graph.notes) {
+    if (!peers.has(n.id) && n.id !== focus.id) drawPoint(n, false);
+  }
+  for (const id of peers) {
+    const peer = notes.get(id);
+    if (peer) drawPoint(peer, true);
+  }
+  context.globalAlpha = 1;
   if (view.zoom < 2) {
     context.font = graphInk.labelFont;
     context.textAlign = "center";
@@ -394,8 +424,12 @@ function drawAll() {
   }
   const [x, y] = xy(focus);
   context.beginPath();
-  context.arc(x, y, 7, 0, 2 * Math.PI);
-  context.fillStyle = graphInk.sky;
+  context.arc(x, y, 8.5, 0, 2 * Math.PI);
+  context.fillStyle = graphInk.canvas;
+  context.fill();
+  context.beginPath();
+  context.arc(x, y, 6.5, 0, 2 * Math.PI);
+  context.fillStyle = graphInk.types[bucket(focus)] || graphInk.sky;
   context.fill();
   context.strokeStyle = graphInk.ink;
   context.lineWidth = 2;
