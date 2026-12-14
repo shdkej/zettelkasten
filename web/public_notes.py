@@ -7,13 +7,13 @@ from urllib.parse import quote, unquote, urlsplit
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-PRIVATE_BLOB = "https://github.com/shdkej/zettelkasten/blob/"
+REPO_BLOB = "https://github.com/shdkej/zettelkasten/blob/"
 
 
 def note_link(href, path, by_path, ids, revision):
     url = urlsplit(href)
     if url.netloc or url.scheme:
-        restricted = url.hostname == "github.com" and url.path.startswith(("/shdkej/knowledge-lab/", "/shdkej/zettelkasten/"))
+        restricted = url.hostname == "github.com" and url.path.startswith("/shdkej/knowledge-lab/")
         return href, restricted
     target = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(url.path))) if url.path else path
     if target in by_path:
@@ -24,8 +24,8 @@ def note_link(href, path, by_path, ids, revision):
         return "../#map=sources", False
     if target == "wiki/index.md":
         return "../#map=all", False
-    dest = PRIVATE_BLOB + revision + "/" + quote(target)
-    return dest + ("#" + url.fragment if url.fragment else ""), True
+    dest = REPO_BLOB + revision + "/" + quote(target)
+    return dest + ("#" + url.fragment if url.fragment else ""), False
 
 
 def write_note_pages(root, output, graph):

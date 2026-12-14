@@ -13,6 +13,7 @@ class PublicNotesTest(unittest.TestCase):
             (wiki / "sources").mkdir(parents=True)
             (wiki / "one.md").write_text("# First\n\nIntro\n\n## Last section\n\n"
                 "[Next](two.md), [ledger](sources/list.md#s-source), "
+                "[unlisted](sources/list.md), "
                 "[raw](https://github.com/shdkej/knowledge-lab/blob/main/example.md).\n\n"
                 "<script>alert(1)</script>")
             (wiki / "two.md").write_text("# Second")
@@ -25,6 +26,8 @@ class PublicNotesTest(unittest.TestCase):
             text = (notes / "Z-1.html").read_text()
             self.assertIn("<h2>Last section</h2>", text)
             self.assertEqual(text.count('href="s-source.html"'), 2)
+            self.assertIn('href="https://github.com/shdkej/zettelkasten/blob/abc/wiki/sources/list.md">unlisted</a>', text)
+            self.assertNotIn("unlisted (저장소 권한 필요)", text)
             self.assertIn("raw (저장소 권한 필요)", text)
             self.assertIn("../#note=Z-1", text)
             self.assertNotIn("<script>", text)
